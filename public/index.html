@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Questionnaire stratégique UBIPHARM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#D00000;--red2:#A30000;--redl:#FCE8E8;--ink:#141414;--g1:#5A5A5A;--g2:#8C8C8C;--g3:#D9D9D9;--g4:#F0F0F0;--g5:#F7F7F8;--bg:#F3F3F5;--card:#FFFFFF;--ok:#1F7A4D;--warn:#B26A00;--r:16px;--sh:0 1px 2px rgba(20,20,20,.04),0 8px 24px rgba(20,20,20,.06)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Montserrat,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-weight:400;font-size:15px;line-height:1.5}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+a{color:var(--red)}
+.top{position:sticky;top:0;z-index:20;background:rgba(20,20,20,.97);color:#fff;backdrop-filter:blur(8px)}
+.top .in{max-width:1320px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:18px}
+.logo{font-weight:900;font-size:20px;letter-spacing:-.3px}.logo i{color:var(--red);font-style:normal}
+.ttl{font-weight:600;font-size:13px;color:#CFCFCF;border-left:1px solid #444;padding-left:16px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;background:#262626;padding:4px;border-radius:12px}
+.tabs button{background:none;border:0;color:#CFCFCF;padding:8px 14px;border-radius:9px;cursor:pointer;font-weight:600;font-size:13px}
+.tabs button.on{background:#fff;color:var(--ink)}
+.bar{height:3px;background:#333}.bar>div{height:3px;background:var(--red);width:0;transition:width .4s}
+.wrap{max-width:1320px;margin:0 auto;padding:24px 20px 80px;display:grid;grid-template-columns:270px 1fr;gap:24px}
+.wrap>main,.wrap>aside{min-width:0}
+.tblw{overflow-x:auto}
+.side{position:sticky;top:86px;align-self:start;max-height:calc(100vh - 100px);overflow:auto}
+.panel{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+.side h4{margin:0 0 10px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--g1)}
+.nav a{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-size:13px;font-weight:600}
+.nav a:hover{background:var(--g5)}
+.nav a.on{background:var(--redl);color:var(--red2)}
+.nav .ph{font-size:10px;color:var(--g2);font-weight:600;display:block}
+.ring{width:30px;height:30px;flex:none}
+.filt{margin-top:14px;padding-top:14px;border-top:1px solid var(--g4);font-size:12px;color:var(--g1)}
+.seg{display:flex;background:var(--g4);border-radius:10px;padding:3px;margin-top:6px}
+.seg button{flex:1;border:0;background:none;padding:7px 6px;border-radius:8px;cursor:pointer;font-weight:600;font-size:12px;color:var(--g1)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.hero{background:linear-gradient(135deg,#141414 0%,#2a2a2a 100%);color:#fff;border-radius:22px;padding:34px 34px 30px;position:relative;overflow:hidden;margin-bottom:22px}
+.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(208,0,0,.55),rgba(208,0,0,0) 70%)}
+.eyb{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#BDBDBD;font-weight:600}
+.hero h1{font-weight:900;font-size:34px;line-height:1.1;margin:10px 0 12px;letter-spacing:-.5px;max-width:760px}
+.hero h1 b{color:var(--red)}
+.hero p{color:#D6D6D6;max-width:760px;margin:0 0 16px;font-weight:300}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:6px 12px;font-size:12px;color:#E6E6E6}
+.sec{margin-bottom:28px;scroll-margin-top:90px}
+.sech{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin:8px 4px 14px}
+.sech h2{margin:2px 0 0;font-weight:900;font-size:24px;letter-spacing:-.3px}
+.sech h2:after{content:".";color:var(--red)}
+.sech p{margin:4px 0 0;color:var(--g1);font-size:13px}
+.q{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px 22px 18px;margin-bottom:14px;border:1px solid transparent;transition:border .2s}
+.q.done{border-color:#E7E7E7}
+.q.hide{display:none}
+.qh{display:flex;gap:14px;align-items:flex-start}
+.qn{flex:none;min-width:44px;height:28px;border-radius:8px;background:var(--ink);color:#fff;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0 8px}
+.q.done .qn{background:var(--red)}
+.qt{font-weight:600;font-size:15px;flex:1}
+.who{font-size:11px;color:var(--g1);margin-top:4px;font-weight:600}
+.who span{background:var(--g4);border-radius:6px;padding:2px 7px;margin-right:4px;display:inline-block;margin-top:3px}
+.qb{margin-top:14px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1.5px solid var(--g3);background:#fff;border-radius:11px;padding:9px 14px;cursor:pointer;font-weight:600;font-size:13px;color:var(--ink);transition:.15s}
+.opt:hover{border-color:var(--g2)}
+.opt.on{border-color:var(--red);background:var(--redl);color:var(--red2)}
+textarea,input[type=text],input[type=number],select{width:100%;border:1.5px solid var(--g3);border-radius:11px;padding:10px 12px;background:#fff;color:var(--ink);outline:none;transition:border .15s}
+textarea:focus,input:focus,select:focus{border-color:var(--ink)}
+textarea{resize:vertical;min-height:70px}
+input[type=number]{width:78px;text-align:center;padding:8px 6px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:13px}
+.tbl th{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--g1);font-weight:600;text-align:left;padding:8px 8px;border-bottom:2px solid var(--ink);background:#fff;position:sticky;top:0}
+.tbl td{padding:9px 8px;border-bottom:1px solid var(--g4);vertical-align:middle}
+.tbl tr:hover td{background:var(--g5)}
+.tbl .c{text-align:center}
+.code{font-weight:800;font-size:11px;color:var(--g1);white-space:nowrap}
+.tag{display:inline-block;font-size:10px;font-weight:800;border-radius:6px;padding:2px 6px;margin-right:6px;color:#fff}
+.tag.O,.tag.F{background:var(--ink)}.tag.M,.tag.W{background:var(--red)}
+.dots{display:flex;gap:6px}
+.dot{width:34px;height:34px;border-radius:10px;border:1.5px solid var(--g3);background:#fff;cursor:pointer;font-weight:800;font-size:12px;color:var(--g1);display:flex;align-items:center;justify-content:center;transition:.12s}
+.dot:hover{border-color:var(--g2)}
+.dot.on{background:var(--red);border-color:var(--red);color:#fff}
+.dot.sm{width:30px;height:30px}
+.sum{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:13px;padding:6px 12px;border-radius:99px;background:var(--g4)}
+.sum.ok{background:#E6F4EC;color:var(--ok)}.sum.ko{background:#FFF1DE;color:var(--warn)}
+.lk-scale{display:grid;grid-template-columns:1fr repeat(5,64px);gap:0;align-items:center}
+.lk-scale .hd{font-size:10px;color:var(--g1);text-align:center;font-weight:600;line-height:1.2;padding-bottom:6px}
+.lk-row{display:contents}
+.lk-row>div{padding:8px 4px;border-bottom:1px solid var(--g4)}
+.lk-row .lab{font-size:13px;padding-left:0}
+.lk-row .cell{display:flex;justify-content:center}
+.rad{width:22px;height:22px;border-radius:50%;border:2px solid var(--g3);cursor:pointer;background:#fff;transition:.12s}
+.rad:hover{border-color:var(--g2)}
+.rad.on{border-color:var(--red);background:radial-gradient(circle,var(--red) 0 45%,#fff 50%)}
+.more{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.more details{width:100%}
+.more summary{cursor:pointer;font-size:12px;color:var(--g1);font-weight:600}
+.nat{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--g1)}
+.nat .opt{padding:5px 10px;font-size:12px}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:11px 18px;font-weight:700;cursor:pointer;font-size:13px;display:inline-flex;gap:8px;align-items:center}
+.btn.p{background:var(--red);color:#fff}.btn.p:hover{background:var(--red2)}
+.btn.s{background:var(--ink);color:#fff}
+.btn.g{background:#fff;color:var(--ink);border:1.5px solid var(--g3)}
+.actions{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.actions .btn{justify-content:center;width:100%}
+.toast{opacity:0;position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;font-size:13px;transition:.3s;z-index:50;box-shadow:var(--sh)}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.kpi{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px}
+.kpi .v{font-weight:900;font-size:32px;color:var(--red);letter-spacing:-.5px;line-height:1.1}
+.kpi .v small{font-size:15px;color:var(--g1);font-weight:700}
+.kpi .l{font-size:12px;color:var(--g1);margin-top:6px;font-weight:600}
+.kpi .s{font-size:11px;color:var(--g2);margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:18px 18px 14px}
+.chart h3{margin:0;font-size:15px;font-weight:800}
+.chart .sub{font-size:12px;color:var(--g1);margin:2px 0 12px}
+.cv{position:relative;height:300px}
+.cv.tall{height:360px}
+.empty{color:var(--g2);font-size:13px;text-align:center;padding:40px 10px}
+.note{font-size:12px;color:var(--g1);background:var(--g5);border-radius:12px;padding:12px 14px;margin:12px 0}
+.drop{display:block;border:2px dashed var(--g3);border-radius:18px;padding:34px;text-align:center;background:#fff;cursor:pointer;transition:.2s}
+.drop:hover,.drop.ov{border-color:var(--red);background:var(--redl)}
+.list{font-size:13px}
+.list .it{padding:10px 0;border-bottom:1px solid var(--g4)}
+.list .it b{font-size:11px;color:var(--g1);text-transform:uppercase;letter-spacing:.6px}
+.pill{display:inline-block;padding:2px 8px;border-radius:99px;background:var(--g4);font-size:11px;font-weight:700;margin-left:6px}
+.pill.r{background:var(--redl);color:var(--red2)}
+.view{display:none}.view.on{display:block}
+.full{grid-column:1/-1}
+.mobnav{display:none}
+@media (max-width:980px){.wrap{grid-template-columns:1fr}.side{position:static;max-height:none}.kpis{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.ttl{display:none}.hero h1{font-size:26px}.lk-scale{grid-template-columns:1fr repeat(5,40px)}.lk-scale .hd{font-size:8px}}
+@media (max-width:980px){.nav{display:none}.lk-scale{min-width:520px}.tbl{min-width:560px}.side .panel{padding:14px}}
+@media (max-width:560px){.top .in{gap:8px;padding:10px 10px}.logo{font-size:16px}.tabs{padding:3px}.tabs button{padding:6px 7px;font-size:11px}.actions{flex-direction:row;flex-wrap:wrap}.actions .btn{width:auto;flex:1 1 45%;padding:9px 10px;font-size:12px}.wrap{padding:16px 12px 60px}.q{padding:16px 14px}.hero{padding:24px 20px}.kpis{grid-template-columns:1fr}.dot{width:30px;height:30px}.tblw{overflow-x:auto}}
+@media print{.top,.side,.foot,.actions,.more summary,.tabs{display:none!important}.wrap{display:block;padding:0}.q{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.hero{background:#141414!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff}.view{display:block!important}.chart,.kpi{break-inside:avoid;box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+<div class="top"><div class="in">
+  <div class="logo">Genetrix<i>.</i></div>
+  <div class="ttl">Questionnaire stratégique · UBIPHARM Côte d'Ivoire · Plan 2027-2029</div>
+  <div class="tabs" role="tablist">
+    <button data-v="vq" class="on">Questionnaire</button>
+    <button data-v="vd">Mes résultats</button>
+    <button data-v="vc">Consolidation</button>
+  </div>
+</div><div class="bar"><div id="pbar"></div></div></div>
+
+<div class="wrap">
+  <aside class="side">
+    <div class="panel">
+      <h4>Progression</h4>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+        <svg viewBox="0 0 36 36" width="56" height="56"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#F0F0F0" stroke-width="4"/><circle id="ring" cx="18" cy="18" r="15.5" fill="none" stroke="#D00000" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 18 18)" pathLength="100"/></svg>
+        <div><div id="pct" style="font-weight:900;font-size:24px">0 %</div><div id="cnt" style="font-size:12px;color:#5A5A5A">0 question renseignée</div></div>
+      </div>
+      <div id="sync" style="display:none;font-size:12px;font-weight:600;border-radius:10px;padding:8px 10px;margin:-2px 0 12px;background:#F0F0F0;color:#5A5A5A"></div>
+      <nav class="nav" id="nav"></nav>
+      <div class="filt">Afficher
+        <div class="seg"><button id="fMine" class="on">Mes questions</button><button id="fAll">Toutes</button></div>
+        <div class="seg"><button id="fEss">Essentiel</button><button id="fFull" class="on">Complet</button></div>
+        <div id="fHint" style="margin-top:6px;font-size:11px;color:#8C8C8C">Choisissez votre fonction (question P1) pour filtrer.</div>
+      </div>
+      <div class="actions">
+        <button class="btn p" id="bExport">Envoyer mes réponses</button>
+        <button class="btn g" id="bCopy">Télécharger une copie (fichier)</button>
+        <button class="btn g" id="bCsv">Exporter en tableur (CSV)</button>
+        <button class="btn g" id="bPrint">Imprimer ou enregistrer en PDF</button>
+        <button class="btn g" id="bReset" style="color:#A30000">Effacer mes réponses</button>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <section class="view on" id="vq">
+      <div class="hero">
+        <div class="eyb">Comité stratégique · Diagnostic SIEF 360</div>
+        <h1>Ce que vous savez <b>change</b> l'analyse.</h1>
+        <p>Ce questionnaire recueille votre jugement sur l'environnement, les forces et faiblesses, les choix et les conditions d'exécution du plan 2027-2029. Répondez d&apos;abord aux questions de votre fonction ; le bouton « Essentiel » réduit le questionnaire aux questions prioritaires. Un ordre de grandeur suffit. <span id="heroSync">Vos réponses sont enregistrées automatiquement sur ce poste.</span></p>
+        <div class="chips"><span class="chip">62 questions · 13 parties</span><span class="chip">Parcours essentiel : 30 à 40 minutes</span><span class="chip">Réponses confidentielles, restituées de façon agrégée</span></div>
+      </div>
+      <div class="q" style="padding:18px 22px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+          <div><div class="who" style="margin:0 0 6px">Nom (facultatif)</div><input type="text" id="mName" placeholder="Prénom et nom"></div>
+          <div><div class="who" style="margin:0 0 6px">Date</div><input type="text" id="mDate"></div>
+        </div>
+      </div>
+      <div id="form"></div>
+      <div class="foot"><span style="font-size:12px;color:#5A5A5A"><span id="footHint">Quand vous avez terminé, cliquez sur « Envoyer mes réponses » et transmettez le fichier obtenu à GENETRIX.</span></span><button class="btn p" id="bExport2">Envoyer mes réponses</button></div>
+    </section>
+
+    <section class="view" id="vd">
+      <div class="sech"><div><div class="eyb" style="color:#8C8C8C">Calcul automatique</div><h2>Mes résultats</h2><p>Les scores se mettent à jour à mesure que vous répondez.</p></div></div>
+      <div id="dash"></div>
+    </section>
+
+    <section class="view" id="vc">
+      <div class="sech"><div><div class="eyb" style="color:#8C8C8C">Réservé à l'équipe GENETRIX</div><h2>Consolidation des réponses</h2><p>Chargez les fichiers reçus des participants : moyennes, écarts de jugement et réponses ouvertes sont calculés automatiquement.</p></div></div>
+      <label class="drop" id="drop"><input type="file" id="files" accept=".json" multiple hidden>
+        <div style="font-weight:800;font-size:16px">Déposer ou choisir les fichiers de réponses (.json)</div>
+        <div style="font-size:12px;color:#5A5A5A;margin-top:6px">Aucune donnée ne quitte ce poste.</div></label>
+      <div class="q" id="online" style="margin-top:14px;display:none"><div style="font-weight:800;margin-bottom:8px">Charger les réponses collectées en ligne</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><input type="text" id="okey" placeholder="Clé d'accès GENETRIX" style="max-width:320px"><button class="btn s" id="bLoad">Charger depuis la base</button></div>
+        <div style="font-size:12px;color:#5A5A5A;margin-top:6px">La clé n'est jamais enregistrée dans ce fichier. Elle reste connue de l'équipe GENETRIX seulement.</div></div>
+      <div id="cinfo" class="note" style="display:none"></div>
+      <div id="cdash"></div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const DATA = {"SECTIONS":[{"id":"S0","phase":"Profil","titre":"Votre profil","intro":"Ces informations servent uniquement à consolider les réponses par fonction. Elles ne sont jamais restituées de façon nominative.","q":[{"id":"P1","t":"single","q":"Votre fonction","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"opts":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"req":true},{"id":"P2","t":"single","q":"Votre ancienneté chez UBIPHARM","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"opts":["Moins de 2 ans","2 à 5 ans","5 à 10 ans","Plus de 10 ans"]},{"id":"P3","t":"single","q":"Votre participation à la séance du comité stratégique","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"opts":["Oui, présent(e)","Non, consulté(e) séparément"]}]},{"id":"S1","phase":"0 · Cadrer","titre":"Cadrage, ambition et identité","intro":"Partir de la bonne question et d'une ambition partagée.","q":[{"id":"Q1","t":"single","q":"La question centrale du diagnostic vous paraît-elle juste ? « Comment UBIPHARM CI peut-elle, d'ici 2029, transformer une croissance soutenue en avantage durable et rentable, alors que ses capacités d'exécution semblent dimensionnées pour un marché plus petit, et que la concurrence ne se joue plus seulement sur le prix ? »","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"opts":["Juste telle quelle","Juste, à préciser","À reformuler"],"comment":"Votre reformulation éventuelle"},{"id":"Q2","t":"text","q":"En une phrase, que doit être UBIPHARM Côte d'Ivoire en 2029, pour les officines, pour le groupe et pour le système de santé ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":2},{"id":"Q3","p":2,"t":"text","q":"Quels trois résultats mesurables prouveraient, fin 2029, que le plan a réussi ? Indiquez si possible un ordre de grandeur.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":3},{"id":"Q4","t":"single","q":"Quelle ambition de croissance annuelle du chiffre d'affaires vous paraît réaliste et souhaitable pour 2027-2029 ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"opts":["Moins de 8 %","8 à 10 %","10 à 12 %","12 à 15 %","Plus de 15 %"]},{"id":"Q5","t":"likert","q":"Dans quelle mesure UBIPHARM CI incarne-t-elle aujourd'hui les valeurs SPICE du groupe ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"scale":"incarne","items":[["V1","Satisfaction client"],["V2","Partenariat"],["V3","Innovation"],["V4","Confiance"],["V5","Engagement sociétal"]]},{"id":"Q6","t":"likert","q":"Indiquez votre accord avec chacune des affirmations suivantes sur la stratégie actuelle.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"scale":"accord","score":"maturite","items":[["A1","Les orientations stratégiques en vigueur sont connues de mon équipe"],["A2","Les priorités entre directions sont claires et arbitrées"],["A3","L'entreprise a clairement dit ce qu'elle ne ferait pas (renoncements)"],["A4","Les objectifs annuels de ma direction découlent d'objectifs de l'entreprise"],["A5","Les résultats du plan 2021-2025 ont été évalués et partagés"]]}]},{"id":"S2","phase":"1 · Anticiper","titre":"L'environnement et l'avenir","intro":"Pondérer ce qui change autour d'UBIPHARM, et envisager plusieurs futurs.","q":[{"id":"Q7","p":2,"t":"weights","q":"Opportunités et menaces : indiquez votre accord, répartissez 100 points d'importance entre les douze facteurs et notez la qualité de la réponse actuelle d'UBIPHARM (1 faible à 4 excellente).","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"matrix":"EFE","items":[["O1","Croissance du marché et investissements publics de santé en région (PND 2026-2030)","O"],["O2","Montée de la CMU (26,1 millions d'enrôlés, 2,83 millions d'ordonnances)","O"],["O3","Production locale et achats publics locaux","O"],["O4","Paiement instantané et commande numérique","O"],["O5","Attrait des pharmaciens pour un modèle de distribution qui leur appartient","O"],["O6","Parapharmacie, laits, hygiène, dispositifs médicaux","O"],["M1","Révision possible des prix et des marges administrés","M"],["M2","Hausse des coûts : énergie (+32 % au monde en 2026), fret, principes actifs","M"],["M3","Concurrence sur le service : fréquence, financement des officines, numérique","M"],["M4","Circuits contournant le grossiste (Nouvelle PSP, dépositaires, vente directe)","M"],["M5","Exigences et inspections accrues de l'AIRP ; marché illicite","M"],["M6","Délestages, aléas climatiques et ruptures d'approvisionnement","M"]]},{"id":"Q8","t":"text","q":"Quel facteur externe important manque dans cette liste, et quel poids lui donneriez-vous ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":2},{"id":"Q9","p":2,"t":"proba","q":"Répartissez 100 % de probabilité entre les quatre scénarios pour 2030.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["S1","Continuité administrée : croissance de 8 à 12 %, prix stables, marge nette rognée"],["S2","Bascule CMU-Nouvelle PSP : plus de volume, moins de marge unitaire"],["S3","Souveraineté et prix revus : production locale, marge brute en baisse"],["S4","Désintermédiation : exclusivités, plateformes, nouvel acteur"]]},{"id":"Q10","t":"range","q":"Vos hypothèses pour 2030 sur les variables critiques.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["H1","Croissance annuelle du marché privé",["Moins de 6 %","6 à 9 %","9 à 12 %","Plus de 12 %"]],["H2","Prix et marges administrés",["Stables","Révision légère","Révision forte"]],["H3","Coûts logistiques et énergie (2030 / 2026)",["En baisse","Stables","En hausse modérée","En forte hausse"]],["H4","Part du flux CMU passant par la Nouvelle PSP",["Minoritaire","Moitié","Majoritaire"]],["H5","Nombre de grossistes-répartiteurs agréés",["3","4","5 ou plus"]]]},{"id":"Q11","t":"text","q":"Quel signal faible, aujourd'hui peu visible, pourrait changer la donne d'ici 2030 ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":2},{"id":"Q12","t":"reg","q":"Textes ou projets réglementaires à prendre en compte : effet attendu et échéance.","who":["Juridique","Qualité (DG)"],"items":[["R1","Prix et marges administrés (décret de 1994)"],["R2","Agrément et bonnes pratiques de distribution"],["R3","Conventions CMU et tiers payant"],["R4","Protection des données (loi n° 2013-450)"],["R5","Facture normalisée électronique"],["R6","Traçabilité et sérialisation"]]}]},{"id":"S3","phase":"1 · Anticiper","titre":"Les clients et la concurrence","intro":"Comprendre pourquoi une officine choisit UBIPHARM, ou un autre.","q":[{"id":"Q13","p":2,"t":"rank","q":"Classez les critères de choix d'un grossiste par les officines, du plus important (1) au moins important.","who":["Commercial","Exploitation","Qualité (DG)"],"items":[["K1","Ponctualité des livraisons"],["K2","Disponibilité des produits"],["K3","Exactitude des commandes"],["K4","Fréquence des livraisons"],["K5","Crédit et financement"],["K6","Remises et conditions"],["K7","Commande et suivi numériques"],["K8","Relation et services"]]},{"id":"Q14","t":"grid","q":"Pour chaque critère, comment chaque concurrent se compare-t-il à UBIPHARM ? (+ mieux, = à niveau, − moins bien, ? ne sait pas)","who":["Commercial","Exploitation","Qualité (DG)"],"cols":["Copharmed","DPCI","Tedis"],"vals":["+","=","−","?"],"items":[["K1","Ponctualité des livraisons"],["K2","Disponibilité des produits"],["K4","Fréquence des livraisons"],["K5","Crédit et financement"],["K7","Commande et suivi numériques"],["K8","Relation et services"]]},{"id":"Q15","t":"text","q":"Si UBIPHARM lançait une deuxième livraison quotidienne à Abidjan, des conditions différenciées par segment ou la commande en ligne, comment réagiraient les concurrents, et en combien de temps ?","who":["Commercial","Qualité (DG)"],"lines":3},{"id":"Q16","t":"likert","q":"Votre accord avec les constats du diagnostic sur les clients.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"scale":"accord","score":"diagnostic","items":[["D1","Les officines comparent d'abord la livraison, les ruptures et les erreurs, avant le prix"],["D2","L'actionnariat des pharmaciens ne se traduit pas encore en préférence d'achat"],["D3","Abidjan est le marché le plus disputé et UBIPHARM y perd du terrain"],["D4","Les nouvelles officines de l'intérieur sont un gisement prioritaire"],["D5","Le crédit à 30 jours des concurrents est un motif réel de départ de clients"]]},{"id":"Q17","t":"rank","q":"Classez les segments de clients par priorité pour 2027-2029.","who":["Commercial","Qualité (DG)","DAF"],"items":[["G1","Grandes officines urbaines d'Abidjan"],["G2","Officines de quartiers populaires et périurbains"],["G3","Officines de l'intérieur"],["G4","Officines du réseau CMU"],["G5","Cliniques, centres de santé et secteur public"],["G6","Laboratoires (services de distribution)"]]}]},{"id":"S4","phase":"2 · Diagnostiquer","titre":"L'économie de la répartition","intro":"Des fourchettes suffisent. Elles sont traitées de façon confidentielle et agrégée.","q":[{"id":"Q18","p":2,"t":"range","q":"Ordres de grandeur économiques.","who":["DAF","Qualité (DG)"],"items":[["E1","Marge nette en % du chiffre d'affaires (2025)",["Moins de 1 %","1 à 2 %","2 à 3 %","Plus de 3 %"]],["E2","Évolution de la marge nette de 2023 à 2025",["En baisse","Stable","En hausse"]],["E3","Remises et avantages accordés, en % du chiffre d'affaires",["Moins de 2 %","2 à 4 %","4 à 6 %","Plus de 6 %"]],["E4","Coût de livraison d'un client de l'intérieur, comparé à Abidjan",["Comparable","Jusqu'à 1,5 fois","1,5 à 2 fois","Plus de 2 fois"]],["E5","Effet du choc de coûts de 2026 sur la marge nette",["Nul","Moins de 0,5 point","0,5 à 1 point","Plus d'un point"]]]},{"id":"Q19","t":"rank","q":"Classez les postes qui pèsent le plus sur la marge nette.","who":["DAF","Exploitation"],"items":[["C1","Remises et ristournes"],["C2","Transport et carburant"],["C3","Personnel"],["C4","Financement du crédit client et des stocks"],["C5","Pertes, casse et péremptions"],["C6","Énergie et entrepôts"],["C7","Systèmes d'information"]]},{"id":"Q20","t":"likert","q":"Votre accord avec les constats économiques du diagnostic.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"scale":"accord","score":"diagnostic","items":[["D6","La marge par client, agence et famille de produits est aujourd'hui inconnue"],["D7","La croissance de l'intérieur crée moins de valeur que de volume"],["D8","Les remises progressent plus vite que le chiffre d'affaires"],["D9","La politique de crédit et les objectifs de ventes tirent en sens opposés"]]}]},{"id":"S5","phase":"2 · Diagnostiquer","titre":"Les opérations, les capacités et la continuité","intro":"Le service tient grâce à la nuit : jusqu'où ?","q":[{"id":"Q21","p":2,"t":"range","q":"Capacités et continuité.","who":["Exploitation","Qualité (DG)"],"items":[["X1","Utilisation actuelle de la capacité de préparation de nuit",["Moins de 70 %","70 à 90 %","Plus de 90 %"]],["X2","Hausse de volume absorbable sans changer d'organisation",["Moins de 10 %","10 à 25 %","25 à 50 %","Plus de 50 %"]],["X3","Plan de repli si Yopougon est indisponible",["Existe et testé","Existe, non testé","N'existe pas"]],["X4","Délai pour reprendre l'activité en cas d'arrêt de Yopougon",["Moins de 12 h","12 à 24 h","1 à 3 jours","Plus de 3 jours"]],["X5","Véhicules en service, comparés au besoin",["Suffisants","Légèrement insuffisants","Nettement insuffisants"]]]},{"id":"Q22","t":"likert","q":"Votre accord avec les constats opérationnels du diagnostic.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"scale":"accord","score":"diagnostic","items":[["D10","La fenêtre de nuit et les équipes saturent, pas les machines"],["D11","Le risque de Yopougon est un risque de site (énergie, pilotage, nuit), plus que de l'automate"],["D12","Le système d'information est la première cause des incidents d'exploitation"],["D13","Ouvrir la préparation en journée et le week-end est faisable"]]},{"id":"Q23","t":"text","q":"Quels projets de capacité sont décidés ou envisagés (entrepôt, agence, flotte, automatisation), et à quelle échéance ?","who":["Exploitation","Qualité (DG)","DAF"],"lines":3}]},{"id":"S6","phase":"2 · Diagnostiquer","titre":"L'organisation, le pilotage et les ressources","intro":"Évaluer les capacités internes et pondérer les forces et faiblesses.","q":[{"id":"Q24","t":"maturite","q":"Notez la maturité d'UBIPHARM sur chaque dimension (1 inexistant, 2 informel, 3 défini, 4 appliqué et mesuré, 5 optimisé).","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["M_STR","Stratégie formalisée et partagée"],["M_ORG","Structure et droits de décision"],["M_PRO","Processus de bout en bout"],["M_INT","Interfaces et engagements de service entre directions"],["M_KPI","Indicateurs et rituels de pilotage"],["M_DAT","Donnée unique et système d'information"],["M_COM","Compétences, suppléance et relève"],["M_QUA","Conformité et système qualité en agence"],["M_ECO","Pilotage économique (coûts, marge)"],["M_CHG","Capacité à conduire le changement"]]},{"id":"Q25","p":2,"t":"weights","q":"Forces et faiblesses : indiquez votre accord, répartissez 100 points d'importance et notez (1 faiblesse majeure, 2 faiblesse mineure, 3 force mineure, 4 force majeure).","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"matrix":"IFE","items":[["F1","Position de leader, environ la moitié du marché privé (estimation)","F"],["F2","Relation avec les pharmaciens-actionnaires","F"],["F3","Dynamique de l'intérieur (+15,9 % en 2025)","F"],["F4","Préparation de nuit et livraison le matin, sept jours sur sept","F"],["F5","Appui du groupe (centrale d'achat) et certification ISO 9001","F"],["F6","Recouvrement maîtrisé (délai de paiement de 39,6 jours)","F"],["W1","Marge inconnue par client, agence et famille","W"],["W2","Fenêtre de nuit saturée et incidents fréquents","W"],["W3","Risque concentré sur le site de Yopougon","W"],["W4","Absence d'engagements de service entre directions","W"],["W5","Constats d'audit et procédures non mis à jour","W"],["W6","Applications non reliées, donnée non unique","W"]]},{"id":"Q26","t":"vrio","q":"Pour chaque ressource, est-ce un avantage durable, temporaire, une parité ou un désavantage ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["V_ACT","Relation avec les pharmaciens-actionnaires"],["V_NUI","Préparation et livraison de nuit"],["V_INT","Présence à l'intérieur"],["V_GRP","Appartenance au groupe et centrale d'achat"],["V_SI","Système d'information"],["V_PIL","Système de pilotage de la performance"]]},{"id":"Q27","t":"text","q":"Quelle est, selon vous, la cause principale des difficultés de coordination entre directions ? Donnez un exemple concret.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":3}]},{"id":"S6b","phase":"2 · Diagnostiquer","titre":"Technologie, données et innovation","intro":"Le numérique fait tourner l'exploitation ; peut-il devenir un avantage ?","q":[{"id":"T1","p":2,"t":"maturite","q":"Notez la maturité numérique de chaque domaine (1 inexistant, 2 informel, 3 défini, 4 appliqué et mesuré, 5 optimisé).","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["N_CMD","Commande des officines (extranet, PharmaML, application)"],["N_WMS","Gestion d'entrepôt et préparation"],["N_TMS","Transport et suivi des tournées"],["N_FAC","Facturation, paiement et recouvrement"],["N_ACH","Achats et prévision de la demande"],["N_BI","Tableaux de bord et pilotage par la donnée"],["N_CYB","Cybersécurité et continuité du système d'information"]]},{"id":"T2","t":"rank","q":"Classez les priorités technologiques pour 2027-2029, de la plus urgente (1) à la moins urgente.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["P_ERP","Donnée unique : applications reliées, référentiel commun"],["P_WMS","Système de gestion d'entrepôt et automatisation de la préparation"],["P_TMS","Suivi des tournées en temps réel et information des officines"],["P_B2B","Plateforme de commande et de suivi pour les officines (web et mobile)"],["P_PAY","Paiement instantané et rapprochement automatique"],["P_IA","Prévision de la demande et réapprovisionnement assistés par l'IA"],["P_TRA","Traçabilité et sérialisation des lots"],["P_BI","Tableaux de bord automatisés"]]},{"id":"T3","t":"likert","q":"Votre accord avec les affirmations suivantes sur la capacité d'innovation.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"scale":"accord","score":"maturite","items":[["I1","UBIPHARM teste régulièrement de nouvelles idées avant de les généraliser"],["I2","Les idées des équipes sont recueillies, suivies et récompensées"],["I3","Un budget et un responsable sont dédiés aux projets numériques et d'innovation"],["I4","Les innovations des autres filiales du groupe sont partagées et reprises"],["I5","Les données des commandes sont exploitées pour anticiper la demande des officines"]]},{"id":"T4","t":"matrix","q":"Notez chaque innovation de modèle d'affaires : impact (1 à 5), faisabilité (1 à 5) et horizon.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["N1","Services aux laboratoires : données de vente, promotion, distribution dédiée"],["N2","Financement des stocks des officines, avec un partenaire bancaire"],["N3","Application mobile de commande, de suivi et de conseil"],["N4","Deuxième tournée ou livraison express à la demande"],["N5","Formation et services aux pharmaciens (gestion d'officine, conseil)"],["N6","Offre parapharmacie dédiée, avec exclusivités de marques"],["N7","Services pour le tiers payant de la CMU"]]},{"id":"T5","t":"range","q":"Ordres de grandeur sur le système d'information.","who":["Qualité (DG)","DAF","Informatique","Exploitation"],"items":[["SI1","Budget informatique annuel, en % du chiffre d'affaires",["Moins de 0,3 %","0,3 à 0,7 %","0,7 à 1,5 %","Plus de 1,5 %"]],["SI2","Schéma directeur du système d'information",["À jour","Ancien","Inexistant"]],["SI3","Incident de cybersécurité ayant touché l'activité depuis deux ans",["Aucun","Un","Plusieurs","Ne sait pas"]]]},{"id":"T6","p":1,"t":"points","q":"Répartissez 100 points d'effort entre les trois horizons de croissance pour 2027-2029.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["H1","Horizon 1 : fiabiliser et rentabiliser le cœur de métier"],["H2","Horizon 2 : développer les relais de croissance (intérieur, CMU, parapharmacie, numérique)"],["H3","Horizon 3 : préparer les ruptures (services aux laboratoires, plateformes, données)"]]},{"id":"T7","t":"text","q":"Quelle innovation, vue chez un concurrent, dans le groupe ou dans un autre secteur, UBIPHARM devrait-elle adopter ? Pourquoi ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":3}]},{"id":"S6c","phase":"2 · Diagnostiquer","titre":"Achats, ressources humaines et informatique","intro":"Questions propres aux directions consultées séparément. Les autres participants peuvent y répondre s'ils disposent de l'information.","q":[{"id":"U1","p":1,"t":"range","q":"Achats et approvisionnement : ordres de grandeur.","who":["Achats","DAF","Exploitation"],"items":[["RUP","Taux de rupture fournisseur sur les classes critiques",["Moins de 3 %","3 à 6 %","6 à 10 %","Plus de 10 %","Non mesuré"]],["GRP","Part des achats passant par la centrale du groupe",["Moins de 25 %","25 à 50 %","50 à 75 %","Plus de 75 %"]],["DEL","Délai moyen d'approvisionnement des importations",["Moins de 4 semaines","4 à 8 semaines","8 à 12 semaines","Plus de 12 semaines"]],["STK","Stock moyen, en jours de ventes",["Moins de 30 jours","30 à 45 jours","45 à 60 jours","Plus de 60 jours"]],["PER","Pertes par péremption, en % des achats",["Moins de 0,5 %","0,5 à 1 %","1 à 2 %","Plus de 2 %","Non mesuré"]]]},{"id":"U2","p":1,"t":"rank","q":"Classez les causes de ruptures, de la plus fréquente (1) à la moins fréquente.","who":["Achats","Exploitation","Commercial"],"items":[["CR1","Ruptures chez les laboratoires"],["CR2","Délais de transport et de dédouanement"],["CR3","Prévision de la demande insuffisante"],["CR4","Contraintes de trésorerie ou de crédit fournisseur"],["CR5","Enregistrement ou autorisation de mise sur le marché"],["CR6","Données de stock inexactes"]]},{"id":"U3","p":1,"t":"text","q":"Quel changement dans la relation avec les laboratoires et la centrale du groupe améliorerait le plus la disponibilité des produits ?","who":["Achats","Qualité (DG)"],"lines":3},{"id":"U4","p":1,"t":"range","q":"Ressources humaines : ordres de grandeur.","who":["Ressources humaines","Qualité (DG)","Exploitation"],"items":[["TO","Rotation annuelle du personnel",["Moins de 5 %","5 à 10 %","10 à 20 %","Plus de 20 %"]],["SUP","Postes clés sans suppléant identifié",["Aucun","1 à 3","4 à 10","Plus de 10"]],["REC","Délai moyen pour pourvoir un poste qualifié",["Moins d'un mois","1 à 3 mois","3 à 6 mois","Plus de 6 mois"]],["NUI","Recours aux heures supplémentaires de nuit",["Exceptionnel","Fréquent","Structurel"]],["FOR","Plan de formation relié aux priorités stratégiques",["Oui, à jour","Partiel","Non"]]]},{"id":"U5","p":1,"t":"rank","q":"Classez les compétences qui manqueront le plus d'ici 2029, de la plus critique (1) à la moins critique.","who":["Ressources humaines","Qualité (DG)","Exploitation","Commercial"],"items":[["CP1","Pilotage de la performance et analyse de données"],["CP2","Supply chain et planification"],["CP3","Pharmacien responsable et conformité"],["CP4","Management de proximité de nuit"],["CP5","Vente conseil et gestion de comptes"],["CP6","Systèmes d'information et cybersécurité"],["CP7","Conduite du changement"]]},{"id":"U6","p":1,"t":"text","q":"Quelle évolution de l'organisation, des rôles ou de la culture faut-il engager pour réussir le plan 2027-2029 ?","who":["Ressources humaines","Qualité (DG)"],"lines":3},{"id":"U7","p":1,"t":"range","q":"Système d'information : ordres de grandeur.","who":["Informatique","Qualité (DG)","Exploitation"],"items":[["DIS","Disponibilité du système pendant la préparation de nuit",["Plus de 99,5 %","98 à 99,5 %","Moins de 98 %","Non mesurée"]],["ITF","Applications reliées par une interface automatique",["Toutes","La majorité","Une minorité","Aucune"]],["PRA","Plan de reprise informatique",["Existe et testé","Existe, non testé","N'existe pas"]],["SUP","Support informatique la nuit",["Astreinte organisée","Joignable de façon informelle","Aucun"]],["EQ","Effectif informatique, comparé au besoin",["Suffisant","Légèrement insuffisant","Nettement insuffisant"]]]},{"id":"U8","p":1,"t":"text","q":"Quel projet informatique est déjà engagé ou budgété pour 2027, et quelle est sa principale difficulté ?","who":["Informatique","DAF"],"lines":3}]},{"id":"S7","phase":"3 · Choisir","titre":"Les choix stratégiques","intro":"Où jouer, comment gagner, à quoi renoncer.","q":[{"id":"Q28","p":1,"t":"rank","q":"Où jouer : classez les terrains de croissance par priorité.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["W_ABJ","Reconquérir Abidjan"],["W_INT","Mailler l'intérieur (Ouest et Nord)"],["W_CMU","Devenir le grossiste de référence de la CMU"],["W_NOF","Capter les nouvelles officines"],["W_PARA","Développer la parapharmacie"],["W_PUB","Servir cliniques, centres de santé et secteur public"]]},{"id":"Q29","p":2,"t":"multi","q":"Comment gagner : choisissez les deux leviers décisifs.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"max":2,"opts":["Fiabilité du service (ponctualité, disponibilité, zéro erreur)","Fréquence des livraisons","Conditions commerciales différenciées","Financement et accompagnement des officines","Commande, suivi et paiement numériques","Gamme, exclusivités et services","Relation avec les pharmaciens-actionnaires","Coût de service le plus bas"]},{"id":"Q30","p":2,"t":"matrix","q":"Notez chaque option du diagnostic : impact sur la réussite (1 à 5), faisabilité (1 à 5) et horizon.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["SO1","Devenir le grossiste de référence de la CMU"],["SO4","Mailler l'intérieur (hub ou relais, fréquence)"],["ST2","Amortir le choc de coûts"],["WO1","Connaître la marge par client, agence et famille"],["ST3","Différencier les conditions par segment"],["WO3","Numériser la commande et le paiement"],["WT3","Accroître la productivité logistique"],["WT1","Continuité de Yopougon"],["WT2","Conformité des agences"],["WO4","Reconquérir Abidjan"]]},{"id":"Q31","p":2,"t":"text","q":"Qu'est-ce qu'UBIPHARM devrait cesser de faire, ou refuser de faire, même si un concurrent le fait ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":2},{"id":"Q32","t":"points","q":"Critères d'arbitrage des projets du plan : répartissez 100 points.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["A_MAR","Effet sur la marge"],["A_SER","Effet sur le service aux officines"],["A_RIS","Réduction des risques (continuité, conformité)"],["A_COU","Coût de mise en œuvre"],["A_DEL","Délai pour obtenir des résultats"],["A_CAP","Capacité interne à le mener"],["A_GRP","Cohérence avec le groupe"]]}]},{"id":"S7b","phase":"3 · Choisir","titre":"Ambition, moyens et arbitrages","intro":"Une stratégie se juge à ses cibles, à ses moyens et aux choix qui s'excluent. Des ordres de grandeur suffisent.","q":[{"id":"B1","p":1,"t":"range","q":"Vos cibles pour fin 2029.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["CA","Chiffre d'affaires 2029, comparé à 2025",["+20 à 30 %","+30 à 45 %","+45 à 60 %","Plus de +60 %"]],["PM","Part du marché privé de la répartition",["En baisse","Maintenue","+1 à 3 points","Plus de +3 points"]],["MN","Marge nette en % du chiffre d'affaires",["Maintenue","+0,5 point","+1 point","Plus d'un point"]],["SV","Livraisons à l'heure et complètes",["90 %","95 %","98 %","99 % et plus"]],["INT","Part de l'intérieur dans le chiffre d'affaires",["Stable","+5 points","+10 points","Plus de +10 points"]]]},{"id":"B2","p":2,"t":"range","q":"Moyens et appétit pour le risque.","who":["Qualité (DG)","DAF","Exploitation","Commercial","Informatique"],"items":[["INV","Enveloppe d'investissement 2027-2029, en % du chiffre d'affaires annuel",["Moins de 1 %","1 à 2 %","2 à 4 %","Plus de 4 %"]],["FIN","Source principale de financement",["Autofinancement de la filiale","Apport du groupe","Emprunt bancaire","Partenariats ou location"]],["RIS","Appétit pour le risque",["Prudent : consolider avant de croître","Équilibré","Offensif : prendre position avant les concurrents"]],["DEG","Baisse temporaire de marge acceptable pour financer la croissance",["Aucune","Jusqu'à 0,5 point","0,5 à 1 point","Plus d'un point"]]]},{"id":"B3","p":2,"t":"points","q":"Répartissez 100 points d'investissement 2027-2029 entre les postes suivants.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["I_CAP","Capacité logistique (entrepôt, agence, automatisation)"],["I_FLO","Flotte et transport"],["I_SI","Système d'information et données"],["I_CLI","Clients et offre (conditions, services, parapharmacie)"],["I_QUA","Conformité, qualité et continuité"],["I_RH","Compétences, recrutement et relève"]]},{"id":"B4","p":1,"t":"range","q":"Choix forcés : pour chaque dilemme, quelle option privilégier en 2027-2028 ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["D1","Terrain de croissance",["Reconquérir Abidjan d'abord","Mailler l'intérieur d'abord"]],["D2","Proposition de valeur",["Fiabilité du service, au même prix","Conditions et crédit plus attractifs"]],["D3","Capacité",["Ouvrir la préparation en journée","Investir dans une capacité de nuit supplémentaire"]],["D4","Numérique",["Fiabiliser la donnée et le pilotage interne","Lancer des services numériques aux officines"]],["D5","Secteur public",["Servir le flux CMU et public, même à marge réduite","Rester centré sur les officines privées"]],["D6","Mode de développement",["Croissance interne","Partenariats ou acquisitions"]]]},{"id":"B5","t":"text","q":"Quelles attentes du groupe UbiPharm encadrent ces choix (rentabilité, dividendes, investissements, rôle régional) ?","who":["Qualité (DG)","DAF"],"lines":3}]},{"id":"S8","phase":"4 à 6 · Planifier, aligner, exécuter","titre":"Planification, alignement et exécution","intro":"Transformer les choix en un plan que l'organisation peut absorber.","q":[{"id":"Q33","p":2,"t":"single","q":"Combien d'initiatives majeures l'organisation peut-elle conduire en parallèle en 2027 ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"opts":["2 ou 3","4 ou 5","6 à 8","Plus de 8"]},{"id":"Q34","t":"likert","q":"Votre accord avec les conditions d'exécution suivantes.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"scale":"accord","score":"maturite","items":[["X_PRO","Chaque objectif du plan aura un propriétaire unique"],["X_BUD","Les budgets annuels seront alignés sur les priorités du plan"],["X_RIT","Une revue mensuelle de la performance en comité de direction est réaliste"],["X_RH","Les ressources humaines nécessaires sont disponibles ou recrutables"],["X_SI","Le système d'information pourra fournir les indicateurs nécessaires"],["X_CHG","Les équipes sont prêtes au changement d'organisation"]]},{"id":"Q35","p":2,"t":"text","q":"Quelles trois actions faudrait-il lancer dans les 90 premiers jours de 2027 ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":3},{"id":"Q36","t":"text","q":"Quels freins à l'exécution (ressources, décisions, culture, outils) faut-il lever en priorité ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":2}]},{"id":"S9","phase":"7 · 8 · Piloter et adapter","titre":"Pilotage, risques et adaptation","intro":"Mesurer ce qui compte, et savoir quand changer de cap.","q":[{"id":"Q37","p":1,"t":"risk","q":"Cotez chaque risque majeur : probabilité (1 à 5) et impact (1 à 5) d'ici 2029.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"items":[["RK1","Saturation des capacités (nuit, équipes, entrepôt)"],["RK2","Ruptures d'approvisionnement"],["RK3","Érosion de position face aux concurrents"],["RK4","Sanction ou écarts persistants aux bonnes pratiques en agence"],["RK5","Arrêt prolongé de la plateforme de Yopougon"],["RK6","Pression sur la marge et le coût de service"],["RK7","Dépendance à quelques personnes clés"],["RK8","Retards de paiement publics et CMU"]]},{"id":"Q38","p":2,"t":"multi","q":"Choisissez les cinq indicateurs qui devraient figurer au tableau de bord de la Direction générale.","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"max":5,"opts":["Croissance du chiffre d'affaires par zone","Marge après remises par segment","Coût de service par ligne ou par tournée","Livraison à l'heure et complète (OTIF)","Taux de rupture des classes critiques","Part des clients fidèles et clients perdus","Délai moyen de paiement (DSO)","Incidents de nuit","Écarts AIRP et constats d'audit ouverts","Nouvelles officines captées","Satisfaction et recommandation des officines","Engagements de service internes tenus"]},{"id":"Q39","t":"text","q":"Quel événement devrait déclencher une révision du plan en cours de route ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":2}]},{"id":"S10","phase":"Contre-analyse","titre":"Mettre le diagnostic à l'épreuve","intro":"Les désaccords sont précieux : ils montrent où le comité doit trancher.","q":[{"id":"Q40","p":1,"t":"text","q":"Quelle conclusion du diagnostic vous paraît fausse, exagérée ou fragile ? Quelle preuve vous le fait penser ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":3},{"id":"Q41","p":2,"t":"text","q":"Nous sommes fin 2029 et le plan a échoué. Quelles en sont les trois causes les plus probables ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":3},{"id":"Q42","t":"text","q":"Un dernier mot pour la Direction générale ?","who":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"lines":2}]}],"SCALES":{"accord":["Pas du tout d'accord","Plutôt pas d'accord","Neutre","Plutôt d'accord","Tout à fait d'accord"],"incarne":["Pas du tout","Peu","En partie","Largement","Pleinement"],"maturite":["1 · Inexistant","2 · Informel","3 · Défini","4 · Appliqué et mesuré","5 · Optimisé"]},"ROLES":["Qualité (DG)","Commercial","DAF","Exploitation","Juridique","Achats","Ressources humaines","Informatique","Autres directions"],"SUPPORT":["Achats","Ressources humaines","Informatique"]};
+const {SECTIONS, SCALES, ROLES, SUPPORT} = DATA;
+const essentiel = (q, role) => !!q.p && (q.p === 1 || !SUPPORT.includes(role));
+const KEY = 'gx_ubi_quest_v1';
+const EP = '/api/reponses'; const ENDPOINT = (EP.startsWith('http') || EP.startsWith('/')) ? EP : '';
+const C = {red:'#D00000', red2:'#A30000', ink:'#141414', g1:'#5A5A5A', g2:'#8C8C8C', g3:'#D9D9D9', g4:'#F0F0F0'};
+let R = {meta:{v:1, quest:'GX-2026-UBI-STRAT-05 v1.3', name:'', date:''}, a:{}, c:{}};
+try { const s = localStorage.getItem(KEY); if (s) R = Object.assign(R, JSON.parse(s)); } catch(e) {}
+let showAll = false;
+let ess = false;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+function save(){ R.meta.saved = new Date().toISOString(); try { localStorage.setItem(KEY, JSON.stringify(R)); } catch(e) {} progress(); schedule(); }
+if(!R.meta.id){ R.meta.id = (self.crypto&&crypto.randomUUID)? crypto.randomUUID() : 'R'+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+let syncTimer=null, lastSync=null;
+function schedule(){ if(!ENDPOINT) return; clearTimeout(syncTimer); syncTimer=setTimeout(()=>sync('brouillon'), 6000); }
+function setSync(t, ok){ const el=document.getElementById('sync'); if(!el) return; el.style.display='block'; el.textContent=t; el.style.background= ok? '#E6F4EC':'#FFF1DE'; el.style.color= ok? '#1F7A4D':'#B26A00'; }
+async function sync(status){
+  if(!ENDPOINT) return false;
+  try{
+    const s=score(R); const n=ALLQ.filter(q=>q.sec!=='S0').length;
+    const body={ id:R.meta.id, statut:status, fonction:R.a.P1||'', nom:R.meta.name||'', date:new Date().toISOString(), progression:Math.round(100*s.done/n),
+      maturite: s.matIdx==null?'':Math.round((s.matIdx-1)/4*100), ife: s.ife? +s.ife.score.toFixed(2):'', efe: s.efe? +s.efe.score.toFixed(2):'', reponses:R };
+    await fetch(ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});
+    lastSync=new Date(); setSync((status==='final'?'Réponses envoyées à GENETRIX à ':'Sauvegarde en ligne à ')+lastSync.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}), true); return true;
+  }catch(e){ setSync('Hors connexion : vos réponses restent enregistrées sur ce poste et seront envoyées plus tard', false); return false; }
+}
+window.addEventListener('online', ()=>sync('brouillon'));
+function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('on'); setTimeout(()=>el.classList.remove('on'),2200); }
+const ALLQ = SECTIONS.flatMap(s => s.q.map(q => Object.assign({sec:s.id}, q)));
+const role = () => R.a.P1 || '';
+const mine = q => !role() || q.who.includes(role()) || q.sec==='S0';
+const vis = q => q.sec==='S0' || ((showAll||mine(q)) && (!ess || essentiel(q, role())));
+
+// ---------- Rendu des questions
+function head(q){ return `<div class="qh"><div class="qn">${q.id}</div><div style="flex:1"><div class="qt">${esc(q.q)}</div><div class="who">Pour : ${q.who.length>=ROLES.length?'<span>Tous</span>':q.who.map(w=>`<span>${esc(w)}</span>`).join('')}${q.p?'<span style="background:#FBE5E5;color:#A30000">Essentiel</span>':''}</div></div></div>`; }
+function opts(q, list, cur, multi){ return `<div class="opts">${list.map(o=>`<button class="opt ${ (multi? (cur||[]).includes(o) : cur===o) ?'on':''}" data-q="${q.id}" data-o="${esc(o)}" data-m="${multi?1:0}">${esc(o)}</button>`).join('')}</div>`; }
+function dots(qid, item, n, cur, sub, sm){ let h='<div class="dots">'; for(let i=1;i<=n;i++) h+=`<button class="dot ${sm?'sm':''} ${cur==i?'on':''}" data-q="${qid}" data-i="${item}" data-s="${sub||''}" data-v="${i}">${i}</button>`; return h+'</div>'; }
+function body(q){
+  const a = R.a[q.id];
+  switch(q.t){
+    case 'single': return opts(q, q.opts, a, false);
+    case 'multi': return opts(q, q.opts, a||[], true) + `<div class="sum">${(a||[]).length} / ${q.max} choix</div>`;
+    case 'text': return `<textarea data-q="${q.id}" data-k="v" rows="${(q.lines||2)+1}" placeholder="Votre réponse">${esc(a?.v||'')}</textarea>
+      <div class="more"><div class="nat">Nature de la réponse :</div>${['Fait documenté','Estimation','Avis'].map(n=>`<button class="opt ${a?.nat===n?'on':''}" data-q="${q.id}" data-nat="${n}" style="padding:5px 10px;font-size:12px">${n}</button>`).join('')}</div>`;
+    case 'likert': case 'maturite': {
+      const sc = q.t==='maturite' ? SCALES.maturite : SCALES[q.scale];
+      let h = `<div class="tblw"><div class="lk-scale"><div></div>${sc.map(s=>`<div class="hd">${esc(s)}</div>`).join('')}`;
+      q.items.forEach(([id,l])=>{ h += `<div class="lk-row"><div class="lab">${esc(l)}</div>${[1,2,3,4,5].map(v=>`<div class="cell"><button class="rad ${a?.[id]==v?'on':''}" data-q="${q.id}" data-i="${id}" data-v="${v}" title="${esc(sc[v-1])}"></button></div>`).join('')}</div>`; });
+      return h + '</div></div>';
+    }
+    case 'weights': {
+      const tot = q.items.reduce((s,[id])=>s+(+a?.[id]?.w||0),0);
+      let h = `<div class="tblw"><table class="tbl"><tr><th>Facteur</th><th class="c">Accord</th><th class="c">Poids</th><th class="c">Note (1 à 4)</th></tr>`;
+      q.items.forEach(([id,l,k])=>{ const v=a?.[id]||{};
+        h += `<tr><td><span class="tag ${k}">${id}</span>${esc(l)}</td><td class="c"><select data-q="${q.id}" data-i="${id}" data-k="acc" style="width:110px"><option value=""></option>${['Oui','Nuancé','Non'].map(o=>`<option ${v.acc===o?'selected':''}>${o}</option>`).join('')}</select></td>
+        <td class="c"><input type="number" min="0" max="100" data-q="${q.id}" data-i="${id}" data-k="w" value="${v.w??''}"></td><td class="c">${dots(q.id,id,4,v.n,'n',true)}</td></tr>`; });
+      return h + `</table></div><div class="sum ${tot===100?'ok':'ko'}" id="sum_${q.id}">Total des poids : ${tot} / 100</div>`;
+    }
+    case 'proba': case 'points': {
+      const tot = q.items.reduce((s,[id])=>s+(+a?.[id]||0),0);
+      let h = `<div class="tblw"><table class="tbl">`;
+      q.items.forEach(([id,l])=>{ h += `<tr><td><span class="code">${id}</span> ${esc(l)}</td><td class="c" style="width:120px"><input type="number" min="0" max="100" data-q="${q.id}" data-i="${id}" value="${a?.[id]??''}"> ${q.t==='proba'?'%':'pts'}</td></tr>`; });
+      return h + `</table></div><div class="sum ${tot===100?'ok':'ko'}" id="sum_${q.id}">Total : ${tot} / 100</div>`;
+    }
+    case 'range': {
+      let h = '';
+      q.items.forEach(([id,l,o])=>{ h += `<div style="margin:10px 0 4px;font-size:13px;font-weight:600"><span class="code">${id}</span> ${esc(l)}</div><div class="opts">${o.map((x,i)=>`<button class="opt ${a?.[id]===i?'on':''}" data-q="${q.id}" data-i="${id}" data-r="${i}">${esc(x)}</button>`).join('')}</div>`; });
+      return h;
+    }
+    case 'rank': {
+      const n=q.items.length; const used={}; q.items.forEach(([id])=>{const r=a?.[id]; if(r) used[r]=(used[r]||0)+1;});
+      const dup = Object.values(used).some(x=>x>1);
+      let h = `<div class="tblw"><table class="tbl">`;
+      q.items.forEach(([id,l])=>{ h += `<tr><td>${esc(l)}</td><td class="c" style="width:120px"><select data-q="${q.id}" data-i="${id}" style="width:90px"><option value=""></option>${Array.from({length:n},(_,i)=>`<option value="${i+1}" ${a?.[id]==i+1?'selected':''}>${i+1}</option>`).join('')}</select></td></tr>`; });
+      return h + `</table></div><div class="sum ${dup?'ko':'ok'}" id="sum_${q.id}">${dup?'Deux éléments ont le même rang':'Rang 1 = priorité absolue'}</div>`;
+    }
+    case 'grid': {
+      let h = `<div class="tblw"><table class="tbl"><tr><th>Critère</th>${q.cols.map(c=>`<th class="c">${c}</th>`).join('')}</tr>`;
+      q.items.forEach(([id,l])=>{ h += `<tr><td>${esc(l)}</td>${q.cols.map(c=>`<td class="c"><div class="dots" style="justify-content:center">${q.vals.map(v=>`<button class="dot sm ${a?.[id]?.[c]===v?'on':''}" data-q="${q.id}" data-i="${id}" data-col="${c}" data-g="${v}">${v}</button>`).join('')}</div></td>`).join('')}</tr>`; });
+      return h + '</table></div>';
+    }
+    case 'matrix': {
+      let h = `<div class="tblw"><table class="tbl"><tr><th>Option</th><th class="c">Impact</th><th class="c">Faisabilité</th><th class="c">Horizon</th></tr>`;
+      q.items.forEach(([id,l])=>{ const v=a?.[id]||{}; h += `<tr><td><span class="code">${id}</span> ${esc(l)}</td><td class="c">${dots(q.id,id,5,v.i,'i',true)}</td><td class="c">${dots(q.id,id,5,v.f,'f',true)}</td><td class="c"><select data-q="${q.id}" data-i="${id}" data-k="h" style="width:96px"><option value=""></option>${['2027','2028','2029'].map(o=>`<option ${v.h===o?'selected':''}>${o}</option>`).join('')}</select></td></tr>`; });
+      return h + '</table></div>';
+    }
+    case 'risk': {
+      let h = `<div class="tblw"><table class="tbl"><tr><th>Risque</th><th class="c">Probabilité</th><th class="c">Impact</th></tr>`;
+      q.items.forEach(([id,l])=>{ const v=a?.[id]||{}; h += `<tr><td><span class="code">${id}</span> ${esc(l)}</td><td class="c">${dots(q.id,id,5,v.p,'p',true)}</td><td class="c">${dots(q.id,id,5,v.i,'i',true)}</td></tr>`; });
+      return h + '</table></div>';
+    }
+    case 'vrio': {
+      const o=['Avantage durable','Avantage temporaire','Parité','Désavantage'];
+      let h = `<div class="tblw"><table class="tbl"><tr><th>Ressource</th>${o.map(x=>`<th class="c">${x}</th>`).join('')}</tr>`;
+      q.items.forEach(([id,l])=>{ h += `<tr><td>${esc(l)}</td>${o.map(x=>`<td class="c"><button class="rad ${a?.[id]===x?'on':''}" data-q="${q.id}" data-i="${id}" data-vr="${x}"></button></td>`).join('')}</tr>`; });
+      return h + '</table></div>';
+    }
+    case 'reg': {
+      let h = `<div class="tblw"><table class="tbl"><tr><th>Texte ou projet</th><th>Effet attendu pour UBIPHARM</th><th style="width:140px">Échéance</th></tr>`;
+      q.items.forEach(([id,l])=>{ const v=a?.[id]||{}; h += `<tr><td>${esc(l)}</td><td><input type="text" data-q="${q.id}" data-i="${id}" data-k="e" value="${esc(v.e||'')}"></td><td><input type="text" data-q="${q.id}" data-i="${id}" data-k="d" value="${esc(v.d||'')}"></td></tr>`; });
+      return h + '</table></div>';
+    }
+  }
+  return '';
+}
+function answered(q){
+  const a=R.a[q.id]; if(a==null) return false;
+  if(q.t==='text') return !!(a.v&&a.v.trim());
+  if(typeof a==='string') return !!a;
+  if(Array.isArray(a)) return a.length>0;
+  return Object.keys(a).length>0;
+}
+function renderQ(q){ return `<div class="q ${answered(q)?'done':''} ${!vis(q)?'hide':''}" id="q_${q.id}">${head(q)}<div class="qb">${body(q)}</div>${q.t!=='text'&&q.sec!=='S0'?`<div class="more"><details ${R.c[q.id]?'open':''}><summary>${q.comment||'Ajouter un commentaire ou une preuve'}</summary><textarea data-c="${q.id}" rows="2" style="margin-top:8px" placeholder="Commentaire, nuance, source">${esc(R.c[q.id]||'')}</textarea></details></div>`:''}</div>`; }
+function renderForm(){
+  $('#form').innerHTML = SECTIONS.map(s=>`<div class="sec" id="sec_${s.id}"><div class="sech"><div><div class="eyb" style="color:#8C8C8C">${esc(s.phase)}</div><h2>${esc(s.titre)}</h2><p>${esc(s.intro)}</p></div></div>${s.q.map(q=>renderQ(Object.assign({sec:s.id},q))).join('')}</div>`).join('');
+  progress();
+}
+function rerenderQ(qid){ const q=ALLQ.find(x=>x.id===qid); const el=$('#q_'+qid); if(el){ el.outerHTML = renderQ(q); } }
+function progress(){
+  const vv = ALLQ.filter(q=>q.sec!=='S0' && vis(q));
+  const done = vv.filter(answered).length; const p = vv.length? Math.round(100*done/vv.length):0;
+  $('#pct').textContent = p+' %'; $('#cnt').textContent = `${done} question${done>1?'s':''} sur ${vv.length}`;
+  $('#ring').setAttribute('stroke-dasharray', `${p} 100`); $('#pbar').style.width = p+'%';
+  $('#nav').innerHTML = SECTIONS.map(s=>{ const qs=s.q.map(q=>Object.assign({sec:s.id},q)).filter(q=>vis(q)); const d=qs.filter(answered).length; const pp=qs.length?Math.round(100*d/qs.length):0;
+    return `<a href="#sec_${s.id}"><svg class="ring" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="none" stroke="#F0F0F0" stroke-width="5"/><circle cx="18" cy="18" r="14" fill="none" stroke="${pp===100?'#1F7A4D':'#D00000'}" stroke-width="5" stroke-dasharray="${pp} 100" pathLength="100" transform="rotate(-90 18 18)"/></svg><span>${esc(s.titre)}<span class="ph">${esc(s.phase)} · ${d}/${qs.length}</span></span></a>`; }).join('');
+  $('#fHint').style.display = role()? 'none':'block';
+}
+// ---------- Interactions
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  const q = b.dataset.q;
+  if(b.dataset.o!==undefined){ const qq=ALLQ.find(x=>x.id===q);
+    if(b.dataset.m==='1'){ let arr=R.a[q]||[]; const o=b.dataset.o; if(arr.includes(o)) arr=arr.filter(x=>x!==o); else { if(arr.length>=qq.max){ toast(`Au plus ${qq.max} choix`); return; } arr=[...arr,o]; } R.a[q]=arr; }
+    else R.a[q] = R.a[q]===b.dataset.o? undefined : b.dataset.o;
+    save(); rerenderQ(q); if(q==='P1'){ renderForm(); } return; }
+  if(b.dataset.nat){ R.a[q]=Object.assign({},R.a[q],{nat:b.dataset.nat}); save(); rerenderQ(q); return; }
+  if(b.dataset.v && q){ const it=b.dataset.i, s=b.dataset.s, v=+b.dataset.v; R.a[q]=R.a[q]||{};
+    if(s){ R.a[q][it]=Object.assign({},R.a[q][it]); R.a[q][it][s] = R.a[q][it][s]===v? undefined : v; }
+    else R.a[q][it] = R.a[q][it]===v? undefined : v;
+    save(); rerenderQ(q); return; }
+  if(b.dataset.r!==undefined){ R.a[q]=R.a[q]||{}; const v=+b.dataset.r; R.a[q][b.dataset.i] = R.a[q][b.dataset.i]===v?undefined:v; save(); rerenderQ(q); return; }
+  if(b.dataset.g){ R.a[q]=R.a[q]||{}; const it=b.dataset.i; R.a[q][it]=Object.assign({},R.a[q][it]); R.a[q][it][b.dataset.col] = R.a[q][it][b.dataset.col]===b.dataset.g?undefined:b.dataset.g; save(); rerenderQ(q); return; }
+  if(b.dataset.vr){ R.a[q]=R.a[q]||{}; const it=b.dataset.i; R.a[q][it] = R.a[q][it]===b.dataset.vr?undefined:b.dataset.vr; save(); rerenderQ(q); return; }
+});
+document.addEventListener('input', e=>{
+  const t=e.target;
+  if(t.dataset.c){ R.c[t.dataset.c]=t.value; save(); return; }
+  const q=t.dataset.q; if(!q) return; const qq=ALLQ.find(x=>x.id===q);
+  if(qq.t==='text'){ R.a[q]=Object.assign({},R.a[q],{v:t.value}); }
+  else if(qq.t==='weights'||qq.t==='reg'){ R.a[q]=R.a[q]||{}; const it=t.dataset.i; R.a[q][it]=Object.assign({},R.a[q][it]); R.a[q][it][t.dataset.k] = qq.t==='weights'&&t.dataset.k==='w' ? (t.value===''?undefined:Math.max(0,Math.min(100,+t.value))) : t.value; }
+  else if(qq.t==='proba'||qq.t==='points'){ R.a[q]=R.a[q]||{}; R.a[q][t.dataset.i] = t.value===''?undefined:Math.max(0,Math.min(100,+t.value)); }
+  save(); updSum(qq); const el=$('#q_'+q); if(el) el.classList.toggle('done', answered(qq));
+});
+document.addEventListener('change', e=>{
+  const t=e.target; const q=t.dataset.q; if(!q||t.tagName!=='SELECT') return; const qq=ALLQ.find(x=>x.id===q);
+  R.a[q]=R.a[q]||{};
+  if(qq.t==='rank') R.a[q][t.dataset.i] = t.value?+t.value:undefined;
+  else { const it=t.dataset.i; R.a[q][it]=Object.assign({},R.a[q][it]); R.a[q][it][t.dataset.k]=t.value||undefined; }
+  save(); rerenderQ(q);
+});
+function updSum(qq){ const el=$('#sum_'+qq.id); if(!el) return; const a=R.a[qq.id]||{};
+  const tot = qq.t==='weights'? qq.items.reduce((s,[id])=>s+(+a[id]?.w||0),0) : qq.items.reduce((s,[id])=>s+(+a[id]||0),0);
+  el.textContent = (qq.t==='weights'?'Total des poids : ':'Total : ')+tot+' / 100'; el.className='sum '+(tot===100?'ok':'ko'); }
+$('#mName').value = R.meta.name||''; $('#mDate').value = R.meta.date|| new Date().toLocaleDateString('fr-FR');
+$('#mName').addEventListener('input', e=>{R.meta.name=e.target.value; save();});
+$('#mDate').addEventListener('input', e=>{R.meta.date=e.target.value; save();});
+$('#fMine').onclick=()=>{showAll=false; $('#fMine').classList.add('on'); $('#fAll').classList.remove('on'); renderForm();};
+$('#fEss').onclick=()=>{ess=true; $('#fEss').classList.add('on'); $('#fFull').classList.remove('on'); renderForm();};
+$('#fFull').onclick=()=>{ess=false; $('#fFull').classList.add('on'); $('#fEss').classList.remove('on'); renderForm();};
+$('#fAll').onclick=()=>{showAll=true; $('#fAll').classList.add('on'); $('#fMine').classList.remove('on'); renderForm();};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on', v.id===b.dataset.v)); if(b.dataset.v==='vd') renderDash($('#dash'), score(R), false); window.scrollTo({top:0}); });
+function download(name, text, type){ const blob=new Blob([text],{type}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{URL.revokeObjectURL(a.href); a.remove();},500); }
+function fname(ext){ const r=(R.a.P1||'repondant').replace(/[^\wÀ-ÿ]+/g,'-'); return `UBIPHARM_Questionnaire_${r}_${new Date().toISOString().slice(0,10)}.${ext}`; }
+function doCopy(){ R.meta.exported=new Date().toISOString(); download(fname('json'), JSON.stringify(R,null,1), 'application/json'); toast('Copie enregistrée sur votre poste'); }
+async function doExport(){
+  if(!ENDPOINT){ doCopy(); toast('Fichier enregistré : transmettez-le à GENETRIX'); return; }
+  if(!R.a.P1){ toast('Indiquez d\'abord votre fonction (question P1)'); location.hash='#sec_S0'; return; }
+  R.meta.final=new Date().toISOString(); try{ localStorage.setItem(KEY, JSON.stringify(R)); }catch(e){}
+  const ok=await sync('final'); toast(ok?'Merci ! Vos réponses ont été transmises à GENETRIX.':'Envoi impossible pour le moment : téléchargez une copie et transmettez-la.');
+}
+$('#bCopy').onclick=doCopy;
+if(ENDPOINT){ $('#heroSync').textContent="Vos réponses sont enregistrées sur ce poste et sauvegardées automatiquement auprès de l'équipe GENETRIX pendant la saisie. Vous pouvez reprendre plus tard sur le même poste."; $('#footHint').textContent="Quand vous avez terminé, cliquez sur « Envoyer mes réponses » : elles seront transmises directement à GENETRIX."; $('#online').style.display='block'; setSync('Sauvegarde en ligne activée', true); }
+$('#bExport').onclick=doExport; $('#bExport2').onclick=doExport;
+$('#bCsv').onclick=()=>{ download(fname('csv'), '﻿'+toCSV([R]), 'text/csv'); };
+$('#bPrint').onclick=()=>window.print();
+$('#bReset').onclick=()=>{ if(confirm('Effacer toutes vos réponses sur ce poste ?')){ R={meta:{v:1,quest:'GX-2026-UBI-STRAT-05 v1.3'},a:{},c:{}}; save(); renderForm(); } };
+
+// ---------- Aplatissement et scores
+function flat(r){ const o={}; ALLQ.forEach(q=>{ const a=r.a[q.id]; if(a==null) return;
+  switch(q.t){
+    case 'single': o[q.id]=a; break; case 'multi': o[q.id]=a.join(' | '); break;
+    case 'text': o[q.id]=a.v||''; if(a.nat) o[q.id+'_nature']=a.nat; break;
+    case 'likert': case 'maturite': case 'proba': case 'points': case 'rank': case 'vrio': Object.entries(a).forEach(([k,v])=>{ if(v!=null) o[q.id+'.'+k]=v; }); break;
+    case 'range': Object.entries(a).forEach(([k,v])=>{ const it=q.items.find(x=>x[0]===k); if(v!=null&&it) o[q.id+'.'+k]=it[2][v]; }); break;
+    case 'weights': Object.entries(a).forEach(([k,v])=>{ if(!v) return; if(v.acc) o[q.id+'.'+k+'.accord']=v.acc; if(v.w!=null) o[q.id+'.'+k+'.poids']=v.w; if(v.n!=null) o[q.id+'.'+k+'.note']=v.n; }); break;
+    case 'grid': Object.entries(a).forEach(([k,v])=>Object.entries(v||{}).forEach(([c,x])=>{ if(x) o[q.id+'.'+k+'.'+c]=x; })); break;
+    case 'matrix': Object.entries(a).forEach(([k,v])=>{ if(!v) return; ['i','f','h'].forEach(s=>{ if(v[s]!=null) o[q.id+'.'+k+'.'+({i:'impact',f:'faisabilite',h:'horizon'}[s])]=v[s]; }); }); break;
+    case 'risk': Object.entries(a).forEach(([k,v])=>{ if(!v) return; if(v.p!=null) o[q.id+'.'+k+'.probabilite']=v.p; if(v.i!=null) o[q.id+'.'+k+'.impact']=v.i; }); break;
+    case 'reg': Object.entries(a).forEach(([k,v])=>{ if(!v) return; if(v.e) o[q.id+'.'+k+'.effet']=v.e; if(v.d) o[q.id+'.'+k+'.echeance']=v.d; }); break;
+  }
+  if(r.c&&r.c[q.id]) o[q.id+'_commentaire']=r.c[q.id];
+}); return o; }
+function toCSV(list){ const rows=list.map(flat); const keys=[...new Set(rows.flatMap(Object.keys))];
+  const q=v=>{ const s=String(v??''); return /[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s; };
+  const head=['repondant','fonction','date',...keys];
+  return [head.join(';'), ...list.map((r,i)=>[r.meta.name||('R'+(i+1)), r.a.P1||'', r.meta.date||'', ...keys.map(k=>rows[i][k]??'')].map(q).join(';'))].join('\n'); }
+const Q = id => ALLQ.find(q=>q.id===id);
+const mean = a => { const v=a.filter(x=>x!=null&&!isNaN(x)); return v.length? v.reduce((s,x)=>s+x,0)/v.length : null; };
+function wscore(a, q){ if(!a) return null; let W=0,S=0,n=0; q.items.forEach(([id])=>{ const v=a[id]; if(v&&v.w>0&&v.n){ W+=v.w; S+=v.w*v.n; n++; } }); return W? {score:S/W, total:q.items.reduce((s,[id])=>s+(+a[id]?.w||0),0), n} : null; }
+function score(r){ // r: réponse unique ou consolidée (valeurs moyennes)
+  const a=r.a, s={};
+  s.efe = wscore(a.Q7, Q('Q7')); s.ife = wscore(a.Q25, Q('Q25'));
+  const mat = Q('Q24').items.map(([id,l])=>[l, a.Q24?.[id]]); s.mat=mat; s.matIdx = mean(mat.map(x=>x[1]));
+  s.clar = mean(Q('Q6').items.map(([id])=>a.Q6?.[id])); s.exec = mean(Q('Q34').items.map(([id])=>a.Q34?.[id]));
+  s.spice = Q('Q5').items.map(([id,l])=>[l,a.Q5?.[id]]);
+  const D=[...Q('Q16').items,...Q('Q20').items,...Q('Q22').items]; s.diag = D.map(([id,l])=>[id,l, a.Q16?.[id]??a.Q20?.[id]??a.Q22?.[id]]);
+  const dv=s.diag.map(x=>x[2]).filter(x=>x!=null); s.diagAcc = dv.length? dv.filter(x=>x>=4).length/dv.length : null;
+  s.opts = Q('Q30').items.map(([id,l])=>{ const v=a.Q30?.[id]||{}; return {id,l,i:v.i,f:v.f,h:v.h}; }).filter(o=>o.i&&o.f);
+  s.scen = Q('Q9').items.map(([id,l])=>[id,l,a.Q9?.[id]]);
+  s.risks = Q('Q37').items.map(([id,l])=>{ const v=a.Q37?.[id]||{}; return {id,l,p:v.p,i:v.i}; }).filter(x=>x.p&&x.i);
+  s.where = Q('Q28').items.map(([id,l])=>[l,a.Q28?.[id]]).filter(x=>x[1]);
+  s.crit = Q('Q32').items.map(([id,l])=>[l,a.Q32?.[id]]).filter(x=>x[1]);
+  const cols=Q('Q14').cols; s.comp = cols.map(c=>{ const vals=Q('Q14').items.map(([id])=>a.Q14?.[id]?.[c]).map(v=> typeof v==='number'?v: v==='+'?1:v==='='?0:v==='−'?-1:null); return [c, mean(vals)]; });
+  s.compDet = Q('Q14').items.map(([id,l])=>[l, cols.map(c=>{ const v=a.Q14?.[id]?.[c]; return typeof v==='number'?v: v==='+'?1:v==='='?0:v==='−'?-1:null; })]);
+  s.crits = Q('Q13').items.map(([id,l])=>[l,a.Q13?.[id]]).filter(x=>x[1]);
+  s.vrio = Q('Q26').items.map(([id,l])=>[l,a.Q26?.[id]]);
+  s.num = Q('T1').items.map(([id,l])=>[l,a.T1?.[id]]); s.numIdx = mean(s.num.map(x=>x[1]));
+  s.innov = mean(Q('T3').items.map(([id])=>a.T3?.[id]));
+  s.tprio = Q('T2').items.map(([id,l])=>[l,a.T2?.[id]]).filter(x=>x[1]);
+  s.hor = Q('T6').items.map(([id,l])=>[id,l,a.T6?.[id]]).filter(x=>x[2]);
+  s.inv = Q('B3').items.map(([id,l])=>[l,a.B3?.[id]]).filter(x=>x[1]);
+  s.arb = Q('B4').items.map(([id,l,o])=>[id,l,o,a.B4?.[id]]).filter(x=>x[3]!=null);
+  s.bm = Q('T4').items.map(([id,l])=>{ const v=a.T4?.[id]||{}; return {id,l,i:v.i,f:v.f,h:v.h}; }).filter(o=>o.i&&o.f);
+  s.done = ALLQ.filter(q=>q.sec!=='S0').filter(q=>{ const x=a[q.id]; if(x==null) return false; if(q.t==='text') return !!(x.v||'').trim(); if(typeof x==='string') return true; if(Array.isArray(x)) return x.length>0; return Object.keys(x).length>0; }).length;
+  return s;
+}
+function ieCell(ife, efe){ if(ife==null||efe==null) return null; const col = ife>=3?0: ife>=2?1:2; const row = efe>=3?0: efe>=2?1:2; const n = row*3+col+1;
+  const lab = ['I','II','III','IV','V','VI','VII','VIII','IX'][n-1]; const fam = [1,2,4].includes(n)?'Croître et construire':[3,5,7].includes(n)?'Conserver et consolider':'Récolter ou céder'; return {lab, fam}; }
+
+// ---------- Graphiques
+const charts = {};
+Chart.defaults.font.family = 'Montserrat, system-ui, sans-serif'; Chart.defaults.color = C.g1; Chart.defaults.font.size = 11;
+Chart.defaults.plugins.legend.labels.usePointStyle = true; Chart.defaults.plugins.tooltip.backgroundColor = C.ink; Chart.defaults.plugins.tooltip.padding = 10; Chart.defaults.plugins.tooltip.cornerRadius = 8;
+function mk(id, cfg){ if(charts[id]) charts[id].destroy(); const el=document.getElementById(id); if(!el) return; charts[id]=new Chart(el, cfg); }
+const grad = (ctx, a, b) => { const g=ctx.chart.ctx.createLinearGradient(0,0,0,ctx.chart.height||300); g.addColorStop(0,a); g.addColorStop(1,b); return g; };
+const ieBg = { id:'ieBg', beforeDraw(ch){ const {ctx, chartArea:a, scales:{x,y}} = ch; if(!a) return;
+  const cells=[[4,3,4,3,'#FBE3E3','I'],[3,2,4,3,'#FBE3E3','II'],[2,1,4,3,'#F4F4F4','III'],[4,3,3,2,'#FBE3E3','IV'],[3,2,3,2,'#F4F4F4','V'],[2,1,3,2,'#ECECEC','VI'],[4,3,2,1,'#F4F4F4','VII'],[3,2,2,1,'#ECECEC','VIII'],[2,1,2,1,'#ECECEC','IX']];
+  ctx.save(); cells.forEach(([x0,x1,y0,y1,col,l])=>{ const X0=x.getPixelForValue(x0), X1=x.getPixelForValue(x1), Y0=y.getPixelForValue(y0), Y1=y.getPixelForValue(y1); ctx.fillStyle=col; ctx.fillRect(Math.min(X0,X1),Math.min(Y0,Y1),Math.abs(X1-X0),Math.abs(Y1-Y0)); ctx.strokeStyle='#fff'; ctx.lineWidth=3; ctx.strokeRect(Math.min(X0,X1),Math.min(Y0,Y1),Math.abs(X1-X0),Math.abs(Y1-Y0)); ctx.fillStyle='#8C8C8C'; ctx.font='800 11px Montserrat'; ctx.fillText(l, Math.min(X0,X1)+8, Math.min(Y0,Y1)+16); }); ctx.restore(); } };
+const riskBg = { id:'riskBg', beforeDraw(ch){ const {ctx, chartArea:a, scales:{x,y}}=ch; if(!a) return; ctx.save(); for(let p=1;p<=5;p++) for(let i=1;i<=5;i++){ const s=p*i; ctx.fillStyle = s>=16?'rgba(208,0,0,.85)': s>=10?'rgba(208,0,0,.32)': s>=5?'rgba(208,0,0,.10)':'#F4F4F4'; const X0=x.getPixelForValue(p-.5),X1=x.getPixelForValue(p+.5),Y0=y.getPixelForValue(i+.5),Y1=y.getPixelForValue(i-.5); ctx.fillRect(X0+1,Y0+1,X1-X0-2,Y1-Y0-2); } ctx.restore(); } };
+const quad = { id:'quad', beforeDraw(ch){ const {ctx, chartArea:a, scales:{x,y}}=ch; if(!a) return; ctx.save(); const mx=x.getPixelForValue(3), my=y.getPixelForValue(3); ctx.fillStyle='rgba(208,0,0,.06)'; ctx.fillRect(mx, a.top, a.right-mx, my-a.top); ctx.strokeStyle='#D9D9D9'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(mx,a.top); ctx.lineTo(mx,a.bottom); ctx.moveTo(a.left,my); ctx.lineTo(a.right,my); ctx.stroke(); ctx.fillStyle='#A30000'; ctx.font='800 11px Montserrat'; ctx.fillText('Priorités', a.right-70, a.top+16); ctx.fillStyle='#8C8C8C'; ctx.fillText('Chantiers structurants', a.left+8, a.top+16); ctx.fillText('Gains rapides', a.right-90, a.bottom-8); ctx.fillText('À reconsidérer', a.left+8, a.bottom-8); ctx.restore(); } };
+const lbl = { id:'lbl', afterDatasetsDraw(ch){ if(!ch.options.plugins.lbl) return; const {ctx}=ch; ctx.save(); ctx.font='800 10px Montserrat'; ctx.fillStyle=C.ink; ch.data.datasets.forEach((d,di)=>ch.getDatasetMeta(di).data.forEach((pt,i)=>{ const r=d.data[i]; if(r&&r.t) ctx.fillText(r.t, pt.x+ (r.r||6)+3, pt.y+3); })); ctx.restore(); } };
+function card(id, t, sub, cls, full){ return `<div class="chart ${full?'full':''}"><h3>${t}</h3><div class="sub">${sub}</div><div class="cv ${cls||''}"><canvas id="${id}"></canvas></div></div>`; }
+function fmt(x,d=2){ return x==null?'n.d.':x.toFixed(d).replace('.',','); }
+function renderDash(host, s, cons, extra){
+  const p = host.id; const ie = ieCell(s.ife?.score, s.efe?.score);
+  host.innerHTML = `<div class="kpis">
+    <div class="kpi"><div class="v">${s.matIdx==null?'n.d.':Math.round((s.matIdx-1)/4*100)}<small> / 100</small></div><div class="l">Indice de maturité stratégique</div><div class="s">Moyenne des dix dimensions (Q24)</div></div>
+    <div class="kpi"><div class="v">${fmt(s.ife?.score)}<small> / 4</small></div><div class="l">Score interne pondéré (IFE)</div><div class="s">${s.ife?('Total des poids : '+Math.round(s.ife.total)+' / 100'):'Q25 à compléter'}</div></div>
+    <div class="kpi"><div class="v">${fmt(s.efe?.score)}<small> / 4</small></div><div class="l">Score externe pondéré (EFE)</div><div class="s">${s.efe?('Total des poids : '+Math.round(s.efe.total)+' / 100'):'Q7 à compléter'}</div></div>
+    <div class="kpi"><div class="v">${ie?ie.lab:'n.d.'}</div><div class="l">Cellule de la matrice interne-externe</div><div class="s">${ie?ie.fam:'IFE et EFE nécessaires'}</div></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">${s.clar==null?'n.d.':fmt(s.clar,1)}<small> / 5</small></div><div class="l">Clarté de la stratégie actuelle</div><div class="s">Q6</div></div>
+    <div class="kpi"><div class="v">${s.exec==null?'n.d.':fmt(s.exec,1)}<small> / 5</small></div><div class="l">Préparation à l'exécution</div><div class="s">Q34</div></div>
+    <div class="kpi"><div class="v">${s.diagAcc==null?'n.d.':Math.round(s.diagAcc*100)}<small> %</small></div><div class="l">Accord avec les constats du diagnostic</div><div class="s">Part des constats notés 4 ou 5 (Q16, Q20, Q22)</div></div>
+    <div class="kpi"><div class="v">${cons? extra.n : s.done}<small>${cons?' répondants':' / '+ALLQ.filter(q=>q.sec!=='S0').length}</small></div><div class="l">${cons?'Fichiers consolidés':'Questions renseignées'}</div><div class="s">${cons? extra.roles : 'Progression du questionnaire'}</div></div>
+  </div>
+  <div class="kpis">
+    <div class="kpi"><div class="v">${s.numIdx==null?'n.d.':Math.round((s.numIdx-1)/4*100)}<small> / 100</small></div><div class="l">Indice de maturité numérique</div><div class="s">Sept domaines (T1)</div></div>
+    <div class="kpi"><div class="v">${s.innov==null?'n.d.':fmt(s.innov,1)}<small> / 5</small></div><div class="l">Capacité d'innovation</div><div class="s">T3</div></div>
+    <div class="kpi"><div class="v">${s.hor.length?fmt(s.hor.find(h=>h[0]==='H1')?.[2]||0,0):'n.d.'}<small> %</small></div><div class="l">Effort sur le cœur de métier</div><div class="s">Horizon 1 (T6)</div></div>
+    <div class="kpi"><div class="v">${s.bm.length? s.bm.filter(o=>o.i*o.f>=16).length : 'n.d.'}</div><div class="l">Innovations prioritaires</div><div class="s">Impact × faisabilité ≥ 16 (T4)</div></div>
+  </div>
+  <div class="grid2">
+    ${card(p+'_rad','Profil de maturité','Dix dimensions, de 1 (inexistant) à 5 (optimisé)','tall')}
+    ${card(p+'_ie','Matrice interne-externe','Position d\'UBIPHARM selon les scores IFE et EFE','tall')}
+    ${card(p+'_opt','Priorisation des options','Impact et faisabilité ; la taille de la bulle indique le score (impact × faisabilité)','tall',true)}
+    ${card(p+'_sc','Scénarios 2030','Probabilité attribuée à chaque futur')}
+    ${card(p+'_risk','Carte des risques','Probabilité et impact d\'ici 2029')}
+    ${card(p+'_diag','Accord avec les constats du diagnostic','Score de 1 (pas du tout d\'accord) à 5 (tout à fait d\'accord)','tall',true)}
+    ${card(p+'_comp','Position concurrentielle','Écart moyen de chaque concurrent par rapport à UBIPHARM (+1 : le concurrent fait mieux)')}
+    ${card(p+'_where','Où jouer','Rang moyen des terrains de croissance (1 = priorité absolue)')}
+    ${card(p+'_crit','Critères d\'arbitrage','Répartition des 100 points')}
+    ${card(p+'_spice','Valeurs SPICE','Degré d\'incarnation, de 1 à 5')}
+    ${card(p+'_num','Maturité numérique','Sept domaines, de 1 (inexistant) à 5 (optimisé)')}
+    ${card(p+'_hor','Trois horizons de croissance','Répartition de l\'effort 2027-2029')}
+    ${card(p+'_inv','Allocation des investissements','Répartition des 100 points (B3)')}
+    ${card(p+'_arb','Choix forcés','Position entre les deux options de chaque dilemme (B4) : à gauche la première, à droite la seconde')}
+    ${card(p+'_tp','Priorités technologiques','Rang moyen (1 = la plus urgente)','tall')}
+    ${card(p+'_bm','Innovations de modèle d\'affaires','Impact et faisabilité','tall')}
+  </div>`;
+  const red='#D00000', ink='#141414';
+  mk(p+'_rad', {type:'radar', data:{labels:['Stratégie','Structure','Processus','Interfaces','Indicateurs','Donnée et SI','Compétences','Conformité','Pilotage éco.','Changement'], datasets:[{label: cons?'Moyenne':'Ma note', data:s.mat.map(x=>x[1]??null), fill:true, backgroundColor:'rgba(208,0,0,.14)', borderColor:red, pointBackgroundColor:red, borderWidth:2.5, pointRadius:4}, {label:'Cible à 12 mois (3,0)', data:s.mat.map(()=>3), fill:false, borderColor:'#8C8C8C', borderDash:[5,5], pointRadius:0, borderWidth:1.5}]}, options:{maintainAspectRatio:false, scales:{r:{min:0,max:5,ticks:{stepSize:1,backdropColor:'transparent'},grid:{color:'#E6E6E6'},angleLines:{color:'#E6E6E6'},pointLabels:{font:{size:10,weight:600},color:ink}}}, plugins:{legend:{position:'bottom'}}}});
+  mk(p+'_ie', {type:'scatter', data:{datasets:[{label:'UBIPHARM', data: (s.ife&&s.efe)?[{x:s.ife.score,y:s.efe.score}]:[], pointRadius:11, pointHoverRadius:13, backgroundColor:red, borderColor:'#fff', borderWidth:3}]}, options:{maintainAspectRatio:false, scales:{x:{reverse:true,min:1,max:4,title:{display:true,text:'Score interne (IFE)',font:{weight:700}},ticks:{stepSize:1},grid:{display:false}}, y:{min:1,max:4,title:{display:true,text:'Score externe (EFE)',font:{weight:700}},ticks:{stepSize:1},grid:{display:false}}}, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>`IFE ${fmt(c.raw.x)} · EFE ${fmt(c.raw.y)}`}}}}, plugins:[ieBg]});
+  mk(p+'_opt', {type:'bubble', data:{datasets:[{label:'Options', data:s.opts.map(o=>({x:o.f,y:o.i,r:4+o.i*o.f*0.7,t:o.id})), backgroundColor:s.opts.map(o=>o.i*o.f>=16?'rgba(208,0,0,.75)':'rgba(20,20,20,.55)'), borderColor:'#fff', borderWidth:2}]}, options:{maintainAspectRatio:false, plugins:{lbl:true, legend:{display:false}, tooltip:{callbacks:{label:c=>{const o=s.opts[c.dataIndex]; return `${o.id} · ${o.l} : impact ${fmt(o.i,1)}, faisabilité ${fmt(o.f,1)}${o.h?' · '+o.h:''}`;}}}}, scales:{x:{min:0.5,max:5.5,title:{display:true,text:'Faisabilité',font:{weight:700}},grid:{color:'#F0F0F0'}}, y:{min:0.5,max:5.5,title:{display:true,text:'Impact',font:{weight:700}},grid:{color:'#F0F0F0'}}}}, plugins:[quad,lbl]});
+  const sc=s.scen.filter(x=>x[2]); mk(p+'_sc', {type:'doughnut', data:{labels:sc.map(x=>x[0]+' · '+x[1].split(':')[0]), datasets:[{data:sc.map(x=>x[2]), backgroundColor:[ink,'#5A5A5A',red,'#B8B8B8'], borderColor:'#fff', borderWidth:3, hoverOffset:8}]}, options:{maintainAspectRatio:false, cutout:'62%', plugins:{legend:{position:'right',labels:{boxWidth:10,font:{size:10}}}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw,0)} %`}}}}});
+  mk(p+'_risk', {type:'scatter', data:{datasets:[{data:s.risks.map((r,k)=>({x:r.p+((k%3)-1)*0.13,y:r.i+((Math.floor(k/3)%3)-1)*0.13,t:r.id,r:7})), pointRadius:7, backgroundColor:'#141414', borderColor:'#fff', borderWidth:2}]}, options:{maintainAspectRatio:false, plugins:{lbl:true, legend:{display:false}, tooltip:{callbacks:{label:c=>{const r=s.risks[c.dataIndex]; return `${r.id} · ${r.l} (P ${fmt(r.p,1)} × I ${fmt(r.i,1)})`;}}}}, scales:{x:{min:.5,max:5.5,ticks:{stepSize:1},title:{display:true,text:'Probabilité',font:{weight:700}},grid:{display:false}}, y:{min:.5,max:5.5,ticks:{stepSize:1},title:{display:true,text:'Impact',font:{weight:700}},grid:{display:false}}}}, plugins:[riskBg,lbl]});
+  const dg=s.diag.filter(x=>x[2]!=null); mk(p+'_diag', {type:'bar', data:{labels:dg.map(x=>x[0]+' · '+(x[1].length>70?x[1].slice(0,68)+'…':x[1])), datasets:[{data:dg.map(x=>x[2]-3), backgroundColor:dg.map(x=>x[2]>=3.5?red:x[2]<=2.5?'#5A5A5A':'#C8C8C8'), borderRadius:6, barThickness:14}]}, options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw+3,1)} / 5`}}}, scales:{x:{min:-2,max:2,ticks:{callback:v=>['Pas d\'accord','','Neutre','',"D'accord"][v+2]},grid:{color:c=>c.tick.value===0?'#141414':'#F0F0F0'}}, y:{ticks:{font:{size:10}},grid:{display:false}}}}});
+  mk(p+'_comp', {type:'bar', data:{labels:s.comp.map(x=>x[0]), datasets:[{data:s.comp.map(x=>x[1]), backgroundColor:s.comp.map(x=>(x[1]||0)>0?red:'#141414'), borderRadius:8, barThickness:36}]}, options:{maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw,2)}`}}}, scales:{y:{min:-1,max:1,grid:{color:c=>c.tick.value===0?'#141414':'#F0F0F0'}}, x:{grid:{display:false}}}}});
+  const wrap=t=>{const w=t.split(' ');const o=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>26){o.push(l.trim());l=x;}else l+=' '+x;});o.push(l.trim());return o;}; const wh=[...s.where].sort((a,b)=>a[1]-b[1]); mk(p+'_where', {type:'bar', data:{labels:wh.map(x=>wrap(x[0])), datasets:[{data:wh.map(x=>x[1]), backgroundColor:wh.map((x,i)=>i<2?red:'#141414'), borderRadius:8, barThickness:18}]}, options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{min:0,max:6,reverse:false,title:{display:true,text:'Rang moyen'}}, y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+  mk(p+'_crit', {type:'doughnut', data:{labels:s.crit.map(x=>x[0]), datasets:[{data:s.crit.map(x=>x[1]), backgroundColor:['rgba(208,0,0,.85)','rgba(20,20,20,.85)','rgba(90,90,90,.8)','rgba(208,0,0,.45)','rgba(140,140,140,.7)','rgba(20,20,20,.45)','rgba(200,200,200,.9)'], borderColor:'#fff', borderWidth:2}]}, options:{maintainAspectRatio:false, cutout:'55%', plugins:{legend:{position:'right',labels:{boxWidth:10,font:{size:10}}}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw,0)} points`}}}}});
+  const sh=t=>({'Commande des officines (extranet, PharmaML, application)':'Commande','Gestion d\'entrepôt et préparation':'Entrepôt','Transport et suivi des tournées':'Transport','Facturation, paiement et recouvrement':'Facturation','Achats et prévision de la demande':'Achats et prévision','Tableaux de bord et pilotage par la donnée':'Pilotage','Cybersécurité et continuité du système d\'information':'Cybersécurité'}[t]||t);
+  mk(p+'_num', {type:'bar', data:{labels:s.num.map(x=>sh(x[0])), datasets:[{data:s.num.map(x=>x[1]??null), backgroundColor:s.num.map(x=>(x[1]||0)<3?red:ink), borderRadius:8, barThickness:16}]}, options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{min:0,max:5,grid:{color:'#F0F0F0'}}, y:{grid:{display:false}}}}});
+  mk(p+'_hor', {type:'doughnut', data:{labels:s.hor.map(x=>x[0]+' · '+({H1:'Cœur de métier',H2:'Relais de croissance',H3:'Ruptures'}[x[0]])), datasets:[{data:s.hor.map(x=>x[2]), backgroundColor:[ink,red,'#B8B8B8'], borderColor:'#fff', borderWidth:3}]}, options:{maintainAspectRatio:false, cutout:'62%', plugins:{legend:{position:'right',labels:{boxWidth:10,font:{size:10}}}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw,0)} points`}}}}});
+  const tp=[...s.tprio].sort((a,b)=>a[1]-b[1]); mk(p+'_tp', {type:'bar', data:{labels:tp.map(x=>wrap(x[0])), datasets:[{data:tp.map(x=>x[1]), backgroundColor:tp.map((x,i)=>i<3?red:'#141414'), borderRadius:8, barThickness:16}]}, options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{min:0,max:8,title:{display:true,text:'Rang moyen'}}, y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+  mk(p+'_bm', {type:'bubble', data:{datasets:[{data:s.bm.map(o=>({x:o.f,y:o.i,r:4+o.i*o.f*0.7,t:o.id})), backgroundColor:s.bm.map(o=>o.i*o.f>=16?'rgba(208,0,0,.75)':'rgba(20,20,20,.55)'), borderColor:'#fff', borderWidth:2}]}, options:{maintainAspectRatio:false, plugins:{lbl:true, legend:{display:false}, tooltip:{callbacks:{label:c=>{const o=s.bm[c.dataIndex]; return `${o.id} · ${o.l} : impact ${fmt(o.i,1)}, faisabilité ${fmt(o.f,1)}`;}}}}, scales:{x:{min:0.5,max:5.5,title:{display:true,text:'Faisabilité',font:{weight:700}},grid:{color:'#F0F0F0'}}, y:{min:0.5,max:5.5,title:{display:true,text:'Impact',font:{weight:700}},grid:{color:'#F0F0F0'}}}}, plugins:[quad,lbl]});
+  mk(p+'_inv', {type:'bar', data:{labels:s.inv.map(x=>wrap(x[0])), datasets:[{data:s.inv.map(x=>x[1]), backgroundColor:s.inv.map(x=>x[1]>=25?red:ink), borderRadius:8, barThickness:16}]}, options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>` ${fmt(c.raw,0)} points`}}}, scales:{x:{min:0,grid:{color:'#F0F0F0'}}, y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+  mk(p+'_arb', {type:'bar', data:{labels:s.arb.map(x=>x[0]+' · '+x[1]), datasets:[{data:s.arb.map(x=>Math.round((x[3]*2-1)*100)), backgroundColor:s.arb.map(x=>x[3]>=0.5?red:ink), borderRadius:8, barThickness:16}]}, options:{indexAxis:'y', maintainAspectRatio:false, plugins:{legend:{display:false}, tooltip:{callbacks:{label:c=>{const x=s.arb[c.dataIndex]; return x[3]===0.5?' Avis partagés': ' '+(x[3]<0.5?x[2][0]:x[2][1])+' ('+Math.round(Math.max(x[3],1-x[3])*100)+' %)';}}}}, scales:{x:{min:-100,max:100,grid:{color:'#F0F0F0'},ticks:{callback:v=>v===-100?'Option 1':v===100?'Option 2':''}}, y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+  mk(p+'_spice', {type:'bar', data:{labels:s.spice.map(x=>x[0]), datasets:[{data:s.spice.map(x=>x[1]??null), backgroundColor:ctx=>grad(ctx,'#D00000','#7A0000'), borderRadius:10, barThickness:30}]}, options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{y:{min:0,max:5,grid:{color:'#F0F0F0'}}, x:{grid:{display:false},ticks:{font:{size:10}}}}}});
+}
+
+// ---------- Consolidation
+let BATCH=[];
+function consolidate(list){
+  const agg={meta:{name:'Consolidation'}, a:{}};
+  const num = (q, get, set) => { const vals=list.map(get).filter(v=>v!=null&&!isNaN(v)); if(vals.length) set(mean(vals)); };
+  ALLQ.forEach(q=>{
+    const A=list.map(r=>r.a[q.id]);
+    if(['likert','maturite','proba','points','rank'].includes(q.t)){ agg.a[q.id]={}; q.items.forEach(([id])=>num(q, r=>r.a[q.id]?.[id], v=>agg.a[q.id][id]=v)); }
+    if(q.t==='weights'){ agg.a[q.id]={}; q.items.forEach(([id])=>{ const o={}; num(q,r=>r.a[q.id]?.[id]?.w,v=>o.w=v); num(q,r=>r.a[q.id]?.[id]?.n,v=>o.n=v); agg.a[q.id][id]=o; }); }
+    if(q.t==='matrix'){ agg.a[q.id]={}; q.items.forEach(([id])=>{ const o={}; num(q,r=>r.a[q.id]?.[id]?.i,v=>o.i=v); num(q,r=>r.a[q.id]?.[id]?.f,v=>o.f=v); agg.a[q.id][id]=o; }); }
+    if(q.t==='risk'){ agg.a[q.id]={}; q.items.forEach(([id])=>{ const o={}; num(q,r=>r.a[q.id]?.[id]?.p,v=>o.p=v); num(q,r=>r.a[q.id]?.[id]?.i,v=>o.i=v); agg.a[q.id][id]=o; }); }
+    if(q.t==='grid'){ agg.a[q.id]={}; q.items.forEach(([id])=>{ agg.a[q.id][id]={}; q.cols.forEach(c=>num(q, r=>{ const v=r.a[q.id]?.[id]?.[c]; return v==='+'?1:v==='='?0:v==='−'?-1:null; }, v=>agg.a[q.id][id][c]=v)); }); }
+    if(q.t==='range'){ agg.a[q.id]={}; q.items.forEach(([id])=>num(q, r=>r.a[q.id]?.[id], v=>agg.a[q.id][id]=v)); }
+    if(q.t==='vrio'){ agg.a[q.id]={}; q.items.forEach(([id])=>{ const cnt={}; list.forEach(r=>{ const v=r.a[q.id]?.[id]; if(v) cnt[v]=(cnt[v]||0)+1; }); const top=Object.entries(cnt).sort((a,b)=>b[1]-a[1])[0]; if(top) agg.a[q.id][id]=top[0]; }); }
+  });
+  return agg;
+}
+function sd(a){ const v=a.filter(x=>x!=null&&!isNaN(x)); if(v.length<2) return null; const m=mean(v); return Math.sqrt(v.reduce((s,x)=>s+(x-m)**2,0)/(v.length-1)); }
+function divergences(list){ const out=[];
+  ALLQ.forEach(q=>{ if(['likert','maturite'].includes(q.t)) q.items.forEach(([id,l])=>{ const d=sd(list.map(r=>r.a[q.id]?.[id])); if(d!=null) out.push([q.id+'.'+id,l,d,'échelle 1 à 5']); });
+    if(q.t==='weights') q.items.forEach(([id,l])=>{ const d=sd(list.map(r=>r.a[q.id]?.[id]?.n)); if(d!=null) out.push([q.id+'.'+id,l,d,'note 1 à 4']); });
+    if(q.t==='matrix') q.items.forEach(([id,l])=>{ const d=sd(list.map(r=>r.a[q.id]?.[id]?.i)); if(d!=null) out.push([q.id+'.'+id,l+' (impact)',d,'échelle 1 à 5']); });
+    if(q.t==='proba') q.items.forEach(([id,l])=>{ const d=sd(list.map(r=>r.a[q.id]?.[id])); if(d!=null) out.push([q.id+'.'+id,l.split(':')[0],d/20,'probabilité (écart / 20)']); });
+  });
+  return out.sort((a,b)=>b[2]-a[2]).slice(0,12); }
+function openAnswers(list){ return ALLQ.filter(q=>q.t==='text'||q.t==='single'||q.t==='multi').map(q=>{
+  const rows=list.map(r=>{ const a=r.a[q.id]; if(a==null) return null; const v= q.t==='text'? a.v : Array.isArray(a)? a.join(', ') : a; return v? {who:r.a.P1||'?', v, nat:a.nat} : null; }).filter(Boolean);
+  return {q, rows}; }).filter(x=>x.rows.length); }
+function renderCons(){
+  const host=$('#cdash'); if(!BATCH.length){ host.innerHTML=''; return; }
+  const agg=consolidate(BATCH); const s=score(agg); const roles=[...new Set(BATCH.map(r=>r.a.P1||'?'))];
+  $('#cinfo').style.display='block'; $('#cinfo').innerHTML=`<b>${BATCH.length} fichier(s) chargé(s)</b> : ${BATCH.map(r=>esc((r.meta.name||'Anonyme')+' ('+(r.a.P1||'?')+')')).join(' · ')} <button class="btn g" id="bCcsv" style="margin-left:10px;padding:7px 12px">Exporter tout en CSV</button> <button class="btn g" id="bCjson" style="padding:7px 12px">Exporter la consolidation (JSON)</button> <button class="btn g" id="bCclr" style="padding:7px 12px">Vider</button>`;
+  $('#bCcsv').onclick=()=>download('UBIPHARM_Consolidation_reponses.csv','﻿'+toCSV(BATCH),'text/csv');
+  $('#bCjson').onclick=()=>download('UBIPHARM_Consolidation.json',JSON.stringify({reponses:BATCH,moyennes:agg,scores:s},null,1),'application/json');
+  $('#bCclr').onclick=()=>{BATCH=[]; $('#cinfo').style.display='none'; renderCons();};
+  const div=divergences(BATCH);
+  const dv=document.createElement('div'); host.innerHTML='';
+  const sub=document.createElement('div'); sub.id='cons'; host.appendChild(sub);
+  renderDash(sub, s, true, {n:BATCH.length, roles:roles.join(', ')});
+  host.insertAdjacentHTML('beforeend', `<div class="chart" style="margin-top:16px"><h3>Où le comité doit trancher</h3><div class="sub">Les douze sujets sur lesquels les jugements divergent le plus (écart-type entre répondants)</div>
+    ${div.length? `<div class="tblw"><table class="tbl"><tr><th>Code</th><th>Sujet</th><th class="c">Écart-type</th><th>Échelle</th></tr>${div.map(d=>`<tr><td class="code">${d[0]}</td><td>${esc(d[1])}</td><td class="c"><b>${fmt(d[2],2)}</b>${d[2]>=1?'<span class="pill r">fort</span>':''}</td><td>${d[3]}</td></tr>`).join('')}</table></div>` : '<div class="empty">Au moins deux répondants sont nécessaires.</div>'}</div>
+    <div class="chart" style="margin-top:16px"><h3>Réponses ouvertes et choix</h3><div class="sub">Regroupées par question, avec la fonction du répondant et la nature de la réponse</div><div class="list">${openAnswers(BATCH).map(x=>`<div class="it"><b>${x.q.id}</b> · <span style="font-weight:600">${esc(x.q.q.length>140?x.q.q.slice(0,138)+'…':x.q.q)}</span>${x.rows.map(r=>`<div style="margin:6px 0 0 12px">• ${esc(r.v)} <span class="pill">${esc(r.who)}</span>${r.nat?`<span class="pill r">${esc(r.nat)}</span>`:''}</div>`).join('')}</div>`).join('')}</div></div>`);
+}
+$('#bLoad') && ($('#bLoad').onclick=async()=>{ const k=$('#okey').value.trim(); if(!k){ toast('Saisissez la clé d\'accès'); return; }
+  try{ const r=await fetch(ENDPOINT+'?key='+encodeURIComponent(k)); const j=await r.json(); if(!j.ok) throw new Error(j.error||'refus');
+    BATCH=j.reponses.filter(x=>x&&x.a); renderCons(); toast(BATCH.length+' réponse(s) chargée(s)'); }catch(e){ toast('Chargement impossible : '+e.message); } });
+function loadFiles(fl){ [...fl].forEach(f=>{ const rd=new FileReader(); rd.onload=()=>{ try{ const j=JSON.parse(rd.result); if(j.reponses) j.reponses.forEach(r=>BATCH.push(r)); else if(j.a) BATCH.push(j); else throw 0; renderCons(); }catch(e){ toast('Fichier non reconnu : '+f.name); } }; rd.readAsText(f); }); }
+$('#files').onchange=e=>loadFiles(e.target.files);
+const dp=$('#drop'); ['dragover','dragenter'].forEach(ev=>dp.addEventListener(ev,e=>{e.preventDefault(); dp.classList.add('ov');})); ['dragleave','drop'].forEach(ev=>dp.addEventListener(ev,e=>{e.preventDefault(); dp.classList.remove('ov');}));
+dp.addEventListener('drop',e=>loadFiles(e.dataTransfer.files));
+renderForm();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "ubipharm-questionnaire",
+  "private": true,
+  "type": "module",
+  "description": "GENETRIX · Questionnaire stratégique UBIPHARM CI, avec collecte des réponses dans une base Neon Postgres.",
+  "dependencies": {
+    "@neondatabase/serverless": "0.10.4"
+  }
+}
