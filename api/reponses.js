@@ -8,7 +8,7 @@ import { timingSafeEqual } from 'node:crypto';
 let sql = null;
 let pret = false;
 async function schema() {
-  if (!sql) sql = neon(process.env.DATABASE_URL);
+  if (!sql) sql = neon(process.env.DATABASE_URL || process.env.DATABASE_POSTGRES_URL || process.env.POSTGRES_URL);
   if (pret) return;
   await sql`create table if not exists reponses (
     id text primary key, statut text not null default 'brouillon', fonction text, nom text,
